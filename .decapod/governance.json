@@ -65,6 +65,15 @@
         "scripts/check.py",
         "tests/synthesis.rs"
       ]
+    },
+    {
+      "id": "governance-spec-reviews-r4",
+      "summary": "chore(governance): record final canonical spec reviews for issue #4",
+      "input_digest": "sha256:6b847f7fc6444e3ca625082f6aa0b2d793cb82e9abb3a6776778b1e351045e8c",
+      "proof_refs": [
+        "scripts/check.py",
+        "tests/synthesis.rs"
+      ]
     }
   ],
   "intents": {
@@ -109,32 +118,32 @@
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
           "reason": "Documented ToneStream, StreamConfig, and Envelope fixed-inline runtime model and caller-owned stereo/mixing boundary.",
-          "reviewed_code_fingerprint": "f932b682e96c458f0cfeed76100ac5be483551d2de6a69ec79aa56e753211e36",
-          "reviewed_diff_fingerprint": "f224cf4d4f2edbf5f28eae45e1b05ef1b35d0aab36a8313b1edd3f50944378b6",
+          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
           "spec_material_hash": "cfe67ed233eaf4d7bb71019259ae45f65a5ef26a4a5186ee9936f6ea4f408c05"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/INTERFACES.md",
           "reason": "Documented public ToneStream, StreamConfig, Envelope, and Tone::stream/stream_with_envelope signatures, ownership, and validation contracts.",
-          "reviewed_code_fingerprint": "f932b682e96c458f0cfeed76100ac5be483551d2de6a69ec79aa56e753211e36",
-          "reviewed_diff_fingerprint": "f224cf4d4f2edbf5f28eae45e1b05ef1b35d0aab36a8313b1edd3f50944378b6",
+          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
           "spec_material_hash": "078f16979e1bc2965df06e69ee2be0fd4c947baa38cc991440e75ed05f333f3f"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Updated current library surface for audio::ToneStream and reviewed native macOS ARM64 proof profile for installed Rust 1.99.1.",
-          "reviewed_code_fingerprint": "f932b682e96c458f0cfeed76100ac5be483551d2de6a69ec79aa56e753211e36",
-          "reviewed_diff_fingerprint": "f224cf4d4f2edbf5f28eae45e1b05ef1b35d0aab36a8313b1edd3f50944378b6",
-          "spec_material_hash": "8acf97ddbffdede0726a2694a80f6c6c80ac2f99b8e0e29b5c992ecd5185beb6"
+          "reason": "Updated current library surface list to include audio::ToneStream, StreamConfig, and Envelope while preserving the accepted Rust 1.99.0 native proof profile.",
+          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
+          "spec_material_hash": "d13de619bd437acedd18130cd097635983d35cd81d6b2ca67ced978c6698d224"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
           "reason": "Documented ToneStream pre-playback validation bounds (including 0..=60s envelopes), inline 32-partial storage, and zero allocation/I/O/unsafe code in fill.",
-          "reviewed_code_fingerprint": "f932b682e96c458f0cfeed76100ac5be483551d2de6a69ec79aa56e753211e36",
-          "reviewed_diff_fingerprint": "f224cf4d4f2edbf5f28eae45e1b05ef1b35d0aab36a8313b1edd3f50944378b6",
+          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
           "spec_material_hash": "f7137676aa9fa47c6268234982082ce8fbc9a3e3e0ee6f0379b63a8d304aa8ee"
         }
       ],
@@ -146,7 +155,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796929363Z"
+      "updated_at": "1796929513Z"
     },
     "trajectory": {
       "active_boundaries": [
