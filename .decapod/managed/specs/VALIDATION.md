@@ -9,7 +9,12 @@ The required current check is `python3 scripts/check.py`:
 3. `cargo test --workspace --all-features` and a locked binary build.
 4. Mathematical/export tests for frequency, partials, headroom, zero endpoints,
    continuity, silence, Nyquist omission, determinism, resource/numeric rejection,
-   bounded WAV writes and writer failures; distinct, bounded, closed rotating icons.
+   bounded WAV writes and writer failures; stateful `ToneStream` block-splitting
+   invariance (128/256/irregular blocks), empty-slice no-op, reset/seek accuracy,
+   continuous phase without block-edge fades, explicit attack/release envelopes
+   (including mid-attack release), WAV interior parity, and sustained bounded-queue
+   Godot-style streaming with measurable underrun accounting; distinct, bounded,
+   closed rotating icons.
 5. Native CLI smoke: decode generated WAV using Python's wave/struct and SVG using
    ElementTree, check output content, repeated-input bytes, input errors, duplicate
    options, no unintended files and preservation of an existing destination.
@@ -68,9 +73,13 @@ measured need. No such measurements exist for this scaffold.
 The prompt is preserved as an actionable engineering brief, not evidence that
 those future capabilities are already delivered.
 
+<!-- decapod:codebase-contract:start -->
 
+## Codebase Contract Snapshot
 
-
+- CI workflows (4): `.github/workflows/ci.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/release-plz.yml`, `.github/workflows/release.yml`
+- Integration test targets (1): `tests/synthesis.rs`
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
