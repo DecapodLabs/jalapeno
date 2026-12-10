@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "c02262b84c8a8de70bfcdb92e11eb09409305d2c",
+    "accepted_commit": "5c7694f8d7e84b16fd6227887fd58d7262e8e2b2",
     "unresolved": {
       "claim:core-contract": {
         "falsifier": "Tone/icon exports fail decoded format, mathematical, resource, input or output-preservation checks, or specs misstate current scope",
@@ -15,163 +15,52 @@
     }
   },
   "change": {
-    "id": "change_01M5RA8P7N9M174WN0K5KAK207",
-    "base_commit": "c02262b84c8a8de70bfcdb92e11eb09409305d2c",
+    "id": "change_01M9GMGGRHAA2APY0RW4C62A7S",
+    "base_commit": "5c7694f8d7e84b16fd6227887fd58d7262e8e2b2",
     "target_base": "origin/main"
+  },
+  "claims": {
+    "claim:stateful-float-stream": {
+      "statement": "ToneStream validates configuration before playback, renders allocation-free mono f32 blocks with retained phase across arbitrary block sizes, preserves Nyquist omission and bounded gain headroom, and supports explicit reset, seek, and attack/release envelopes without implicit block-edge fades.",
+      "falsifier": "Chunked vs single-block rendering diverges beyond numerical tolerance, empty slices advance state, reset/seek or attack/release fails continuity/reproducibility, invalid config is accepted, near-Nyquist partials leak, or bounded-queue streaming requires temporary WAV export.",
+      "status": "open",
+      "proof_refs": [
+        "scripts/check.py",
+        "tests/synthesis.rs"
+      ]
+    }
   },
   "checkpoints": [
     {
-      "id": "release-pipeline-v0.0.1",
-      "summary": "Prepare pinned release-plz/cargo-dist workflows, v0.0.1 crate metadata and package allowlist, hosted validation, release documentation, and current Decapod scope alignment.",
-      "input_digest": "sha256:df6d02ae613221e7e209d27dfcdda24b426b6a6e1962b7d1cf1bef54a5fbe964",
+      "id": "init-journal",
+      "summary": "chore(governance): initialize PR journal for issue #4",
+      "input_digest": "sha256:2907e49b8c281c162e3c04b004ca92578146bc22e47dc044be90c648ed3a2bc4",
       "proof_refs": [
-        ".github/workflows/release-plz.yml",
-        ".github/workflows/release.yml",
-        "CHANGELOG.md",
-        "dist-workspace.toml",
-        "scripts/check.py"
-      ]
-    },
-    {
-      "id": "release-pipeline-v0.0.1-final",
-      "summary": "Finalize release-plz/cargo-dist workflows, v0.0.1 package metadata, validation and docs after clean-diff review.",
-      "input_digest": "sha256:d2539bc85ac3482c16d1ee8359de5cb0457fb48c8d148b2bb5582650a45213ff",
-      "proof_refs": [
-        ".github/workflows/release-plz.yml",
-        ".github/workflows/release.yml",
-        "CHANGELOG.md",
-        "dist-workspace.toml",
-        "scripts/check.py"
-      ]
-    },
-    {
-      "id": "decapod-ci-final",
-      "summary": "Add the generated Decapod validation workflow and refresh all codebase-attested specs before final validation.",
-      "input_digest": "sha256:e514adf18aadbc462c9e798b094e362dc683c0d115cff8fe70e7fa11f0707849",
-      "proof_refs": [
-        ".decapod/managed/specs/.manifest.json",
-        ".github/workflows/decapod-validate.yml"
-      ]
-    },
-    {
-      "id": "final-spec-reviews",
-      "summary": "Record current-code reviews for architecture, interfaces and security after generated validation workflow and receipt initialization.",
-      "input_digest": "sha256:2ab778740b59e9cf94c9093b60b3a3fc81a3784538b992804d18a23e107cc440",
-      "proof_refs": [
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/SECURITY.md"
-      ]
-    },
-    {
-      "id": "proof-profile-reconciled",
-      "summary": "Reconcile reviewed proof source inventory to all four current workflow files, refresh the generated spec manifest, and record a fresh validation trajectory.",
-      "input_digest": "sha256:3fc2d529ae5d9199c2908fb20779426687ca5928402fae85e8872051a60e00b4",
-      "proof_refs": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/.manifest.json",
-        ".github/workflows/ci.yml",
-        ".github/workflows/decapod-validate.yml",
-        ".github/workflows/release-plz.yml",
-        ".github/workflows/release.yml"
-      ]
-    },
-    {
-      "id": "validation-receipt-commit",
-      "summary": "Bind the persisted Decapod validation receipt to the exact release candidate and reconciled proof profile.",
-      "input_digest": "sha256:bc01f4e47be5af01f47dcc6afe40735f6396e33659e27c0ccd706533a6016079",
-      "proof_refs": [
-        ".decapod/config.toml",
-        ".decapod/governance.json",
-        "scripts/check.py"
-      ]
-    },
-    {
-      "id": "windows-package-paths",
-      "summary": "Normalize Cargo package-list separators cross-platform and update Decapod source inventory digest for the reviewed helper change.",
-      "input_digest": "sha256:0f2a2ad95869de4dd103c9c6cc5fb8de025c9722766a062cbe032835c5b9d07a",
-      "proof_refs": [
-        ".decapod/config.toml",
-        "scripts/check.py"
-      ]
-    },
-    {
-      "id": "windows-fix-spec-refresh",
-      "summary": "Refresh codebase attestations and re-review release architecture, security and interface specifications after the Windows validation fix.",
-      "input_digest": "sha256:980631cd6892c90973e39f8899473a7f5c082220f8e2e425b909ebdf488b2c80",
-      "proof_refs": [
-        ".decapod/managed/specs/.manifest.json",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        ".decapod/managed/specs/SECURITY.md"
+        "tests/synthesis.rs"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M5RA8P7N9M174WN0K5KAK207": {
+    "intent:change_01M9GMGGRHAA2APY0RW4C62A7S": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
-        "Windows packaging fix candidate"
+        "Current claimed task and isolated work branch"
       ],
       "constraints": [
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M5RA8P7N9M174WN0K5KAK207",
+      "id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
+      "instruction_origin": {
+        "source_ref": "caller:unverified"
+      },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Prepare reviewable v0.0.1 release automation without publishing directly.",
-      "refined_intent": "Correct Windows package path normalization and revalidate the release candidate.",
+      "raw_intent": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
+      "refined_intent": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
       "status": "refined",
       "updated_sequence": 3
-    }
-  },
-  "epochs": {
-    "ve_682b30ea1436d0e8": {
-      "constitution_hash": "sha256:c4bf1306ead286d685e3d2eebcb6a55ea286b7796998a846d85c98d057d82370",
-      "constitution_version": "embedded-docs@0.121.1",
-      "epoch_id": "ve_682b30ea1436d0e8",
-      "evaluator_identity": "decapod-validate@0.121.1",
-      "evaluator_set_hash": "sha256:19d875a8e3263f58cae1df07f9a44331409226a08d418dd2db9222a85cf2a656",
-      "generated_specs_fingerprint": "efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e",
-      "generated_specs_manifest_hash": "sha256:a4a4d1126c2234bbdd2814ba2fdad1949fe95969f38135b63c4ebacd18de7d87",
-      "material_hashes": {
-        "constitution:core/DECAPOD": "sha256:c4bf1306ead286d685e3d2eebcb6a55ea286b7796998a846d85c98d057d82370",
-        "generated_spec:.decapod/managed/specs/ARCHITECTURE.md": "sha256:c8ac4a588758ad3ad953211ec46d6482ecd769d2252d0382e5186aac36b6e7c4",
-        "generated_spec:.decapod/managed/specs/INTENT.md": "sha256:3d6b9dcd62c4f1d8d6da8144e5fefe7e24e8e6a254bcbc6a78ee7d06d9e474eb",
-        "generated_spec:.decapod/managed/specs/INTERFACES.md": "sha256:271d9f35bc9224d6c4816b48db1b59de835888edcfc883713be6ab275086f33d",
-        "generated_spec:.decapod/managed/specs/OPERATIONS.md": "sha256:ee9881cd0b4a090bc6bd66594a31831aa05bfa3a6ee80c055ee816e2e57af0ef",
-        "generated_spec:.decapod/managed/specs/README.md": "sha256:b46f4e3cddfbf9a18402e69696ddeb6ae0800d890fa6cf8f9307c4965590f8c2",
-        "generated_spec:.decapod/managed/specs/SECURITY.md": "sha256:06a7a695c38167721f6d610f8c6a265dc0fc6beb1e221c4ac887bc54a1972aef",
-        "generated_spec:.decapod/managed/specs/SEMANTICS.md": "sha256:09d6d5cb8e5bcfb242aa2a6bebff3e5921f5bec94c91ac6fab3c010046b87a2d",
-        "generated_spec:.decapod/managed/specs/VALIDATION.md": "sha256:2d86b50e8dfcb7bd95bc793c13c39418c56d6fa0f83c8e9771a90b4183d018d5",
-        "generated_specs_fingerprint": "efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e",
-        "generated_specs_manifest": "sha256:a4a4d1126c2234bbdd2814ba2fdad1949fe95969f38135b63c4ebacd18de7d87",
-        "governance_context": "sha256:5477d99e8215626ba505dc1b77f5424cc0f9dfbcd63113f9a2e315146955cadf",
-        "governance_material:.decapod/managed/Dockerfile.decapod": "sha256:639ba525a590af6f763f3645dd458959e9dfb57f92e4e6bc9763f38052957f2c",
-        "governance_material:AGENTS.md": "sha256:a827284dd27ce5e6613bbe6153280892679874cc5288a3eb34faccdb9506bfdf",
-        "governance_material:CLAUDE.md": "sha256:84418d5796cf9e7f60b53b2b86b6bdb63764b6506542b2d998430dfc9b6dd28a",
-        "governance_material:CODEX.md": "sha256:7619fb705a3ec74a4f6db854194a3883e9d8694582f33e93de1d9e75ff687d61",
-        "governance_material:GEMINI.md": "sha256:4ebada4c9637493a11e93ddf260550d68ec96a29afae675ad0ffcd86453086a6",
-        "governance_section:claims": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-        "governance_section:plan": "sha256:ee69359b2fc3ab787ffdef2efe0bba5065fc5c6dd4414f12360748139e08fa93",
-        "living_spec_material:.decapod/managed/specs/ARCHITECTURE.md": "sha256:e1ff264ebafd90263474dfedfd953808d905b30fc644ce61ab4b8ef344a00f7e",
-        "living_spec_material:.decapod/managed/specs/INTENT.md": "sha256:c119f80e01d689cf09e218532c1d8f470b7eb8233f1320644b37bc8f4f0cc4eb",
-        "living_spec_material:.decapod/managed/specs/INTERFACES.md": "sha256:52944514fb9cc590768027427f500b9359392d9dacaf5e84a21ae55437c70972",
-        "living_spec_material:.decapod/managed/specs/OPERATIONS.md": "sha256:b034b333eec99b0b620d159c2054e9aa414ec07c86c1a7052af08e307b1daa39",
-        "living_spec_material:.decapod/managed/specs/README.md": "sha256:55110354829e0ec66e5305baa8871321aeb586613635a1e148c8ebd2e3667c8c",
-        "living_spec_material:.decapod/managed/specs/SECURITY.md": "sha256:457f8eb04ca618031af2305bcf87a03ec0cc7b4c6f24192350702d3e0dd3bc43",
-        "living_spec_material:.decapod/managed/specs/SEMANTICS.md": "sha256:59a7a3efedb5f5bf3d379cbe9fb26177982b1556ec3cded98f49ea26d925048b",
-        "living_spec_material:.decapod/managed/specs/VALIDATION.md": "sha256:f9049f8588a27d25a25e2d34894cb2ece7e82ab32346c12241850264350ebe11",
-        "proof_rubric": "sha256:99e8ef25629da391e9b479db9fff52b82f340224f7a69d8a88d2992ae8e90466",
-        "validation_profile": "sha256:37a8eec1ce19687d132fe29051dca629d164e2c4958ba141d5f4133a33f0688f"
-      },
-      "proof_rubric": "decapod-validate/current-proof-v1",
-      "proof_rubric_hash": "sha256:99e8ef25629da391e9b479db9fff52b82f340224f7a69d8a88d2992ae8e90466",
-      "schema_version": "1.0.0",
-      "validation_profile": "default",
-      "validation_profile_hash": "sha256:37a8eec1ce19687d132fe29051dca629d164e2c4958ba141d5f4133a33f0688f"
     }
   },
   "sections": {
@@ -182,433 +71,107 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Prepare a reviewable release-plz and cargo-dist pipeline for Jalapeño's requested initial crates.io release v0.0.1. Publish only from the merged release-plz PR event after successful package-content, dry-run and three-platform validation. Keep crate publication and GitHub binary hosting under one non-competing release flow. Preserve the original audiovisual toolkit prompt in the aligned living specs; do not publish directly.",
+      "intent": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
       "phases": [],
       "proof_hooks": [
-        "cargo package --list --locked",
-        "cargo publish --dry-run --locked",
-        "dist plan --tag v0.0.1",
-        "python3 scripts/check.py",
         "decapod validate"
       ],
       "schema_version": "1.1.0",
-      "spec_reviews": [
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Reviewed refreshed attestation following the Windows-specific validation helper change; release architecture and ownership boundaries remain accurate.",
-          "reviewed_code_fingerprint": "efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e",
-          "spec_material_hash": "e1ff264ebafd90263474dfedfd953808d905b30fc644ce61ab4b8ef344a00f7e"
-        },
-        {
-          "disposition": "unchanged_with_reason",
-          "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Reviewed refreshed attestation after the Windows check helper change; Rust library and CLI interfaces remain unchanged.",
-          "reviewed_code_fingerprint": "efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e",
-          "spec_material_hash": "52944514fb9cc590768027427f500b9359392d9dacaf5e84a21ae55437c70972"
-        },
-        {
-          "disposition": "updated",
-          "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Reviewed refreshed attestation following the Windows-specific validation helper change; package and release security statements remain accurate.",
-          "reviewed_code_fingerprint": "efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e",
-          "spec_material_hash": "457f8eb04ca618031af2305bcf87a03ec0cc7b4c6f24192350702d3e0dd3bc43"
-        }
-      ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Prepare v0.0.1 release automation",
+      "title": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
       "todo_ids": [
-        "code_01m5ra7f5ntqdh86"
+        "test_01m9gmdpkdthb4wg"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1792892663Z"
+      "updated_at": "1796928664Z"
     },
     "trajectory": {
       "active_boundaries": [
-        "Windows packaging fix candidate"
+        "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:a49e49a52bc626c3db8508e9a54c86e8eb42517c2f73094961237d815fc3a8ef",
-      "checks": [
-        {
-          "name": "decapod validate",
-          "status": "passed"
-        },
-        {
-          "name": "package-tests",
-          "status": "passed"
-        },
-        {
-          "name": "windows-package-path-normalization",
-          "status": "passed"
-        }
-      ],
-      "current_phase": "validation",
+      "artifact_hash": "sha256:2afccc9ae332754497a6a8f9274e0b96dfc806ea30855741691b4378cecfd738",
+      "checks": [],
+      "current_phase": "intent",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M5RA8P7N9M174WN0K5KAK207",
+            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M5RA8P7N9M174WN0K5KAK207",
+            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_release_fixwin_01m5rc",
+            "detail": "trajectory:branch_01M9GMGGW0NPQ105CABHN3CFPG",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M5RA8P7N9M174WN0K5KAK207",
+            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
             "kind": "trajectory_step_recorded",
             "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_release_fixwin_01m5rc",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01M5RA8P7N9M174WN0K5KAK207",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
-        "schema_version": "1.0.0",
+        "next_sequence": 4,
+        "schema_version": "1.1.0",
         "trajectories": {
-          "branch_release_fixwin_01m5rc": {
+          "branch_01M9GMGGW0NPQ105CABHN3CFPG": {
             "evidence_only": true,
-            "id": "branch_release_fixwin_01m5rc",
-            "intent_id": "intent:change_01M5RA8P7N9M174WN0K5KAK207",
+            "id": "branch_01M9GMGGW0NPQ105CABHN3CFPG",
+            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
             "steps": [
               {
-                "action": "validation",
-                "command": "python3 scripts/check.py",
+                "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
+                  "src/audio.rs",
+                  "src/lib.rs",
+                  "tests/synthesis.rs",
+                  "README.md",
                   "scripts/check.py",
-                  ".decapod/config.toml",
-                  "Normalized Cargo archive paths before package allowlist checks; local package, dry-run, fmt, clippy, tests and decoded output checks pass."
+                  ".decapod/config.toml"
                 ],
-                "proof_refs": [
-                  "windows-package-path-normalization",
-                  "package-tests"
-                ],
+                "proof_refs": [],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "validation_findings": []
-              },
-              {
-                "action": "validation",
-                "command": "decapod validate",
-                "custody_event_id": "event:5",
-                "observations": [
-                  ".decapod/governance.json",
-                  ".decapod/governance.json",
-                  "validation epoch ve_682b30ea1436d0e8 completed with zero failures"
-                ],
-                "proof_refs": [
-                  "decapod validate"
-                ],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
                 "validation_findings": []
               }
             ]
           }
         }
       },
-      "declared_commands": [
-        "decapod validate",
-        "python3 scripts/check.py"
-      ],
+      "declared_commands": [],
       "destination": "pull request",
-      "evidence": [
-        "Normalized Cargo archive paths before package allowlist checks; local package, dry-run, fmt, clippy, tests and decoded output checks pass.",
-        "validation epoch ve_682b30ea1436d0e8 completed with zero failures"
-      ],
-      "inspected_files": [],
-      "intent_id": "intent:change_01M5RA8P7N9M174WN0K5KAK207",
-      "modified_files": [
+      "evidence": [],
+      "inspected_files": [
         ".decapod/config.toml",
-        ".decapod/governance.json",
-        "scripts/check.py"
+        "README.md",
+        "scripts/check.py",
+        "src/audio.rs",
+        "src/lib.rs",
+        "tests/synthesis.rs"
       ],
+      "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
+      "modified_files": [],
       "next_transitions": [
-        "publish"
+        "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_release_fixwin_01m5rc",
+      "run_id": "branch_01M9GMGGW0NPQ105CABHN3CFPG",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m5ra7f5ntqdh86",
+      "task_id": "test_01m9gmdpkdthb4wg",
       "tool_calls": [],
       "unresolved_assumptions": []
-    },
-    "validation": {
-      "ci_prediction": {
-        "confidence": "medium",
-        "recommendations": [
-          "Review the reported validation warnings before relying on the CI result.",
-          "Use `decapod validate -v --format json` to inspect the affected gate output."
-        ],
-        "result": "review"
-      },
-      "decapod_release": "0.121.1",
-      "drift_findings": [],
-      "elapsed_ms": 3298,
-      "epoch_ref": "ve_682b30ea1436d0e8",
-      "fail_count": 0,
-      "failures": [],
-      "gate_timings": [
-        {
-          "elapsed_ms": 824,
-          "name": "validate_project_specs_docs"
-        },
-        {
-          "elapsed_ms": 296,
-          "name": "validate_markdown_primitives_roundtrip_gate"
-        },
-        {
-          "elapsed_ms": 215,
-          "name": "validate_machine_contract"
-        },
-        {
-          "elapsed_ms": 131,
-          "name": "validate_git_workspace_context"
-        },
-        {
-          "elapsed_ms": 111,
-          "name": "validate_stale_workspaces"
-        },
-        {
-          "elapsed_ms": 92,
-          "name": "validate_obligations"
-        },
-        {
-          "elapsed_ms": 89,
-          "name": "validate_legacy_jsonl_retired"
-        },
-        {
-          "elapsed_ms": 75,
-          "name": "validate_git_protected_branch"
-        },
-        {
-          "elapsed_ms": 62,
-          "name": "validate_git_push_pr_gate"
-        },
-        {
-          "elapsed_ms": 61,
-          "name": "validate_archive_integrity"
-        },
-        {
-          "elapsed_ms": 33,
-          "name": "validate_repomap_determinism"
-        },
-        {
-          "elapsed_ms": 30,
-          "name": "validate_lineage_hard_gate"
-        },
-        {
-          "elapsed_ms": 30,
-          "name": "validate_control_plane_contract"
-        },
-        {
-          "elapsed_ms": 28,
-          "name": "validate_federation_gates"
-        },
-        {
-          "elapsed_ms": 27,
-          "name": "validate_knowledge_integrity"
-        },
-        {
-          "elapsed_ms": 25,
-          "name": "validate_schema_determinism"
-        },
-        {
-          "elapsed_ms": 24,
-          "name": "validate_generated_artifact_whitelist"
-        },
-        {
-          "elapsed_ms": 24,
-          "name": "validate_gatekeeper_gate"
-        },
-        {
-          "elapsed_ms": 19,
-          "name": "validate_policy_integrity"
-        },
-        {
-          "elapsed_ms": 14,
-          "name": "validate_workunit_manifests_if_present"
-        },
-        {
-          "elapsed_ms": 14,
-          "name": "validate_lcm_rebuild_gate"
-        },
-        {
-          "elapsed_ms": 13,
-          "name": "validate_trajectory_artifacts_if_present"
-        },
-        {
-          "elapsed_ms": 13,
-          "name": "validate_lcm_immutability"
-        },
-        {
-          "elapsed_ms": 13,
-          "name": "validate_risk_map_violations"
-        },
-        {
-          "elapsed_ms": 13,
-          "name": "validate_watcher_audit"
-        },
-        {
-          "elapsed_ms": 13,
-          "name": "validate_knowledge_promotions_if_present"
-        },
-        {
-          "elapsed_ms": 12,
-          "name": "validate_research_claims_if_present"
-        },
-        {
-          "elapsed_ms": 12,
-          "name": "validate_plan_governed_execution_gate"
-        },
-        {
-          "elapsed_ms": 12,
-          "name": "validate_watcher_purity"
-        },
-        {
-          "elapsed_ms": 12,
-          "name": "validate_health_cache_integrity"
-        },
-        {
-          "elapsed_ms": 12,
-          "name": "validate_recursive_improvement_passes_if_present"
-        },
-        {
-          "elapsed_ms": 11,
-          "name": "validate_context_capsules_if_present"
-        },
-        {
-          "elapsed_ms": 11,
-          "name": "validate_repo_map"
-        },
-        {
-          "elapsed_ms": 11,
-          "name": "validate_override_authority"
-        },
-        {
-          "elapsed_ms": 11,
-          "name": "validate_context_capsule_policy_contract"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_no_legacy_namespaces"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_interface_contract_bootstrap"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_project_config_toml"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_database_schema_versions"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_coplayer_policy_tightening"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_tooling_gate"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_entrypoint_invariants"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_state_commit_gate"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_validation_receipt_if_present"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_root_dockerfile_seed_detection"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_health_purity"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_canon_mutation"
-        },
-        {
-          "elapsed_ms": 10,
-          "name": "validate_heartbeat_invocation_gate"
-        },
-        {
-          "elapsed_ms": 9,
-          "name": "validate_spec_drift"
-        },
-        {
-          "elapsed_ms": 9,
-          "name": "validate_risk_map"
-        },
-        {
-          "elapsed_ms": 9,
-          "name": "validate_internalization_artifacts_if_present"
-        },
-        {
-          "elapsed_ms": 9,
-          "name": "validate_embedded_self_contained"
-        },
-        {
-          "elapsed_ms": 8,
-          "name": "validate_project_scoped_state"
-        },
-        {
-          "elapsed_ms": 8,
-          "name": "validate_docs_templates_bucket"
-        },
-        {
-          "elapsed_ms": 8,
-          "name": "validate_eval_gate_if_required"
-        }
-      ],
-      "git_revision": "c82e89c66b258ba7cce08eaa8ea1b7dade976b21",
-      "kind": "validation_receipt",
-      "parallelism": 1,
-      "pass_count": 187,
-      "prediction_uses_warnings": true,
-      "receipt_hash": "sha256:6d56abd44c0f64cc8b8c3c086cf69457c92a60bf57b1540d742082530f9c2faf",
-      "repo_signal_fingerprint": "efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e",
-      "schema_version": "1.0.0",
-      "status": "ok",
-      "temporary_artifacts_cleaned": 0,
-      "trajectory_artifact_hash": "sha256:a49e49a52bc626c3db8508e9a54c86e8eb42517c2f73094961237d815fc3a8ef",
-      "trajectory_run_id": "branch_release_fixwin_01m5rc",
-      "warn_count": 4,
-      "warnings": [
-        "Risk map missing (run `decapod riskmap init`)",
-        "Stale workspaces preserved for explicit review: <external-path> (unregistered_workspace: workspace ownership is unverified; --force does not authorize deleting unrelated directories. Inspect and preserve or remove this directory explicitly), <external-path> (active_claim: workspace belongs to an active task claim; release or complete the claim before pruning), <external-path> (current_workspace: workspace contains the current process; rerun prune from the host checkout after leaving this workspace so Git can release the branch)",
-        "Watcher audit trail missing (run `decapod govern watcher run`)",
-        "Workspace branch 'agent/unknown/code_01m5ra7f5ntqdh86-release-setup' has unpushed commits or does not exist on origin. Branch pushes and iteration are allowed before preflight; hold PR creation until intent is converged, the branch is mergeable, and full `decapod validate` succeeds against the exact current candidate and accepted target."
-      ]
     }
   }
 }
