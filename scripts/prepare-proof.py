@@ -18,8 +18,8 @@ def main():
     cargo = Path(subprocess.check_output(['rustup', 'which', 'cargo'], text=True).strip()).resolve()
     source = cargo.parent.parent
     version = subprocess.check_output([str(source / 'bin/rustc'), '--version'], text=True).strip()
-    if version != 'rustc 1.99.1 (58cf8f9c3 2026-10-13)':
-        sys.exit('This reviewed proof profile requires Rust 1.99.1 (58cf8f9c3); review toolchain changes first.')
+    if version != 'rustc 1.99.0 (b940084d7 2026-09-28)':
+        sys.exit('This reviewed proof profile requires Rust 1.99.0 (b940084d7); review toolchain changes first.')
     destination = PREFIX / 'rust'
     if PREFIX.is_symlink() or (PREFIX.exists() and PREFIX.stat().st_uid != os.getuid()):
         sys.exit('Proof prefix must be owned by the current user and not a symlink.')
