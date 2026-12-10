@@ -47,6 +47,15 @@
         "scripts/check.py",
         "tests/synthesis.rs"
       ]
+    },
+    {
+      "id": "governance-spec-reviews-r2",
+      "summary": "chore(governance): refresh canonical spec reviews after entrypoint and manifest bump",
+      "input_digest": "sha256:59a312bbbe4f0b66b270b501cd16be87c08621fb4896a7d060a9088a0176c845",
+      "proof_refs": [
+        "scripts/check.py",
+        "tests/synthesis.rs"
+      ]
     }
   ],
   "intents": {
@@ -92,7 +101,7 @@
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
           "reason": "Documented ToneStream, StreamConfig, and Envelope fixed-inline runtime model and caller-owned stereo/mixing boundary.",
           "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "0a1a923d2e9a92c7b9db3d6c2ae76a216ca4f80efeb1e1c8c12efea2af5a14cc",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
           "spec_material_hash": "cfe67ed233eaf4d7bb71019259ae45f65a5ef26a4a5186ee9936f6ea4f408c05"
         },
         {
@@ -100,7 +109,7 @@
           "path": ".decapod/managed/specs/INTERFACES.md",
           "reason": "Documented public ToneStream, StreamConfig, Envelope, and Tone::stream/stream_with_envelope signatures, ownership, and validation contracts.",
           "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "0a1a923d2e9a92c7b9db3d6c2ae76a216ca4f80efeb1e1c8c12efea2af5a14cc",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
           "spec_material_hash": "078f16979e1bc2965df06e69ee2be0fd4c947baa38cc991440e75ed05f333f3f"
         },
         {
@@ -108,7 +117,7 @@
           "path": ".decapod/managed/specs/OPERATIONS.md",
           "reason": "Updated current library surface list to include audio::ToneStream, StreamConfig, and Envelope.",
           "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "0a1a923d2e9a92c7b9db3d6c2ae76a216ca4f80efeb1e1c8c12efea2af5a14cc",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
           "spec_material_hash": "d13de619bd437acedd18130cd097635983d35cd81d6b2ca67ced978c6698d224"
         },
         {
@@ -116,7 +125,7 @@
           "path": ".decapod/managed/specs/SECURITY.md",
           "reason": "Documented ToneStream pre-playback validation bounds (including 0..=60s envelopes), inline 32-partial storage, and zero allocation/I/O/unsafe code in fill.",
           "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "0a1a923d2e9a92c7b9db3d6c2ae76a216ca4f80efeb1e1c8c12efea2af5a14cc",
+          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
           "spec_material_hash": "f7137676aa9fa47c6268234982082ce8fbc9a3e3e0ee6f0379b63a8d304aa8ee"
         }
       ],
@@ -128,7 +137,7 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796928949Z"
+      "updated_at": "1796929209Z"
     },
     "trajectory": {
       "active_boundaries": [
