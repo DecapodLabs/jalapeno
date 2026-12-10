@@ -96,7 +96,7 @@ independently and may remain unpublished initially.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e`
+- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
