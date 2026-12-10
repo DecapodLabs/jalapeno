@@ -15,7 +15,7 @@ Actual hosted execution results must be observed independently; authored CI is
 not execution proof.
 
 For native Decapod readiness on macOS ARM64, use standard Xcode and installed
-Rust 1.99.0 (`b940084d7`), then run `python3 scripts/prepare-proof.py`. It copies
+Rust 1.99.1 (`58cf8f9c3`), then run `python3 scripts/prepare-proof.py`. It copies
 installed Rust bin/lib files to `/private/tmp/jalapeno-proof-v1/rust` and verifies
 their bytes. No app build, dependency download or validation occurs in preparation.
 The tracked execution contract declares standard tool paths and the measured
