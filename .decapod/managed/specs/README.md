@@ -2,8 +2,10 @@
 
 These authored specs preserve the original Jalapeño product brief and the user's
 subsequent scope refinements: first a simple entrypoint with full context, then
-a tight functional slice for **tones and icons**. Current behavior is additive
-tone/WAV and harmonic icon/SVG generation; other requirements remain planned.
+a tight functional slice for **tones and icons**, now extended with stateful
+raw-float block synthesis (`audio::ToneStream`) for live engine audio playback.
+Current behavior is additive tone/WAV export, stateful mono `f32` block
+rendering, and harmonic icon/SVG generation; other requirements remain planned.
 
 | Specification | Responsibility |
 | --- | --- |
@@ -20,6 +22,14 @@ Source of truth for implemented behavior: `Cargo.toml`, `src/main.rs`, `src/audi
 records this PR's scope, claims and evidence. GitHub PR review is the acceptance
 boundary. Machine-local sessions, logs, credentials and unverified drafts do not
 belong in Git.
+
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Tracked significant codebase files: 14 across `.github/` (4), `Cargo.lock/` (1), `Cargo.toml/` (1), `README.md/` (1), `scripts/` (2), `src/` (4), `tests/` (1)
+- Core modules: 4 | Workflows: 4 | Integration targets: 1
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
