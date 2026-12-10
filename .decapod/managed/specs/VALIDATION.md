@@ -85,7 +85,7 @@ those future capabilities are already delivered.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `f932b682e96c458f0cfeed76100ac5be483551d2de6a69ec79aa56e753211e36`
+- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
