@@ -3,9 +3,10 @@
 ## Current development
 
 Run the tone and icon commands documented in README and INTERFACES. Rust callers
-use `audio::Tone` and `visual::Icon`. The program needs no runtime services or
-external codecs. `Cargo.toml` is prepared as `0.0.1`; no crate or release archive
-has been published and no engine integration is claimed.
+use `audio::Tone`, `audio::ToneStream` (`StreamConfig`, `Envelope`) and
+`visual::Icon`. The program needs no runtime services or external codecs.
+`Cargo.toml` is prepared as `0.0.1`; no engine dependency is added and
+publication remains gated by the release workflow.
 
 Run `python3 scripts/check.py` for fmt, clippy, unit/property checks and decoded
 WAV/SVG CLI smoke checks. It also packages the exact crate source set and runs
@@ -97,7 +98,12 @@ mismatch and partial releases. Recovery must reuse the same reviewed release
 identity rather than creating another publisher. External blockers do not justify
 claiming a publication occurred.
 
+<!-- decapod:codebase-contract:start -->
 
+## Codebase Contract Snapshot
+
+- Operational/deployment/workflow surfaces (4): `.github/workflows/ci.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/release-plz.yml`, `.github/workflows/release.yml`
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
