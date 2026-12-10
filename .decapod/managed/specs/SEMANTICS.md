@@ -18,9 +18,28 @@ small durations) gives exact zero endpoints. Float samples round to PCM16 using
 energy; perfect bandlimiting and hard real-time safety are not claimed.
 
 Sample rate is 8000..192000, fundamental is finite and >=1 Hz but below Nyquist,
-duration 0.01..600 seconds, gain 0..1, and 1..32 finite amplitudes in -1..1.
-Output length is ceil(seconds * sample_rate). Work is limited to 200 million
-sample-partial pairs; scratch output storage is always 2048 bytes.
+duration (for `Tone::write_wav`) 0.01..600 seconds, gain 0..1, and 1..32 finite
+amplitudes in -1..1. WAV output length is ceil(seconds * sample_rate), with
+workload limited to 200 million sample-partial pairs and constant 2048-byte
+scratch storage.
+
+`audio::ToneStream` uses the same synthesis validation and normalization rules
+for unbounded live mono `f32` block rendering. Active below-Nyquist partials are
+pre-filtered at preparation time into fixed inline storage while omitted
+near-Nyquist partials keep their absolute amplitude weight in `normalization`,
+maintaining `[-gain, gain]` headroom. Each active partial advances an `f64`
+phase accumulator wrapped in `[0, 1)` so rendering `N` frames in one call is
+identical to splitting across arbitrary block sizes (`128`, `256`, irregular, or
+empty slices), with no implicit block-edge fades. `reset()` returns to frame 0
+with zero phase and clears release state; `seek(frame)` computes wrapped cycles
+via binary modular double-and-add across `u64` positions (matching continuous
+rendering within `< 1e-6` in `f32` and avoiding precision collapse at large
+positions). Optional `Envelope` attack and release durations (`0..=60` seconds,
+default `Envelope::NONE`) use raised-cosine ramps; `release()` ramps smoothly
+from the current envelope level (including mid-attack) to exact zero, sets
+`is_finished()`, and emits zero thereafter. On the sustained interior outside
+WAV end fades, quantized `ToneStream` samples agree with `Tone::write_wav`
+within `<= 1` PCM16 LSB.
 
 `visual::Icon` samples x=cos(t)+a*cos(k*t), y=sin(t)-a*sin(k*t), applies rotation,
 scales by 0.32*canvas size and centers the result. Circle uses a=0; seed uses
@@ -76,7 +95,12 @@ universal bit-identity claim. Record implementation compatibility and breaking
 schema/numerical changes explicitly. No numerical tolerance has been established
 by this first pass.
 
+<!-- decapod:codebase-contract:start -->
 
+## Codebase Contract Snapshot
+
+- State/schema/migration modules (0): none detected
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
