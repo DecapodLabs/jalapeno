@@ -4,17 +4,24 @@
 
 `Cargo.toml` defines one Rust 2024 package named `jalapeno`, prepared as version
 `0.0.1`, with no dependencies and a narrow source whitelist for publication.
-`src/lib.rs` exposes `audio` and
-`visual`. `audio::Tone` validates parameters and streams additive mono PCM16 WAV.
-`visual::Icon` validates parameters, samples harmonic contours and exports SVG.
-`src/main.rs` parses options and delegates synthesis to this public library.
-Its output helper writes a temporary sibling and installs it without replacement.
-There are no engines, recipe parser, server or persistent application state.
+`src/lib.rs` exposes `audio` and `visual` under `#![forbid(unsafe_code)]`.
+`audio::Tone` validates parameters and streams additive mono PCM16 WAV, and can
+prepare an `audio::ToneStream` via `Tone::stream` / `Tone::stream_with_envelope`.
+`audio::ToneStream` (prepared from `audio::StreamConfig` and optional
+`audio::Envelope`) stores up to 32 pre-filtered below-Nyquist partials in a
+fixed-size inline array and fills caller-provided `&mut [f32]` mono blocks with
+retained phase and sample position. `visual::Icon` validates parameters, samples
+harmonic contours and exports SVG. `src/main.rs` parses options and delegates
+synthesis to this public library. Its output helper writes a temporary sibling
+and installs it without replacement. There are no engine dependencies, recipe
+parser, server or persistent application state; live consumers own stereo
+interleaving/panning, mixing, spatialization and bounded-queue scheduling.
 
 ```text
 CLI arguments -> src/main.rs -> audio::Tone -> streamed WAV
-                            -> visual::Icon -> geometry / SVG
-Rust consumers -------------> same public synthesis modules
+                             -> visual::Icon -> geometry / SVG
+Rust / live engine consumers -> audio::ToneStream -> caller-owned &mut [f32] blocks
+                             -> same public synthesis modules
 ```
 
 ## Direction
@@ -52,9 +59,13 @@ small feature-gated serialization/export tooling. No adapter reimplements algori
 
 ## Concurrency and Runtime Model
 
-Rendering is synchronous. Tone export uses constant scratch storage (2048 bytes)
-and no per-sample allocation; preparation/CLI and icon sampling allocate. File
-exports block. No hard real-time guarantee is made. Icons have bounded sample
+Rendering is synchronous. Tone WAV export uses constant scratch storage (2048
+bytes) and no per-sample allocation; `ToneStream` uses fixed inline storage for
+up to 32 partials and performs no heap allocation, file I/O or blocking work in
+`fill`, `reset`, `seek`, `release` or `set_envelope`. CLI parsing and icon
+sampling allocate, and file exports block. No hard real-time OS scheduling
+guarantee is claimed by the crate, though `ToneStream::fill` is non-allocating
+and non-blocking for engine audio-producer paths. Icons have bounded sample
 counts and canvas dimensions. No threads, async runtime or background process
 are introduced.
 
@@ -89,9 +100,10 @@ there is no engine plugin.
 
 ## Data and Contracts
 
-`Tone`, `Icon`, `Shape` and `Point` are small public Rust descriptions of synthesis.
-They contain parameters, not recorded assets. There is no versioned JSON schema
-or stable C ABI. Current argument, output and numeric contracts are in INTERFACES
+`Tone`, `Envelope`, `StreamConfig`, `ToneStream`, `Icon`, `Shape` and `Point`
+are small public Rust synthesis types. They contain parameters or bounded
+oscillator state, not recorded assets. There is no versioned JSON schema or
+stable C ABI. Current argument, output and numeric contracts are in INTERFACES
 and SEMANTICS. Existing output paths are never replaced by the CLI.
 
 ## Delivery Plan
@@ -106,6 +118,15 @@ Potential aliasing and discontinuities are addressed by omitting Nyquist partial
 and applying short fades, without claiming perfect bandlimiting of envelopes.
 Bounds limit duration/harmonics/geometry. Decoded-export and mathematical tests
 protect real behavior. Specs distinguish the original roadmap from current code.
+
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Core modules (4): `audio`, `lib`, `main`, `visual`
+- Plugin/extension modules (0): none detected
+- Build manifests (1): `Cargo.toml`
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
