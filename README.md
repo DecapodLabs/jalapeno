@@ -13,9 +13,14 @@ cargo run -- --help
 ```
 
 Tone options are frequency, duration, sample rate, gain and signed harmonic
-amplitudes. Output is mono PCM16 WAV. High partials at or above Nyquist are omitted;
-normalization preserves headroom and short raised-cosine fades soften the ends.
-WAV rendering uses a fixed 2 KB scratch buffer, independent of duration.
+amplitudes. WAV output is mono PCM16. High partials at or above Nyquist are
+omitted; normalization preserves headroom and short raised-cosine fades soften
+WAV ends. WAV rendering uses a fixed 2 KB scratch buffer, independent of
+duration. For live engine playback, `audio::ToneStream` fills caller-owned
+`&mut [f32]` mono blocks with retained phase and sample position across
+arbitrary block sizes, zero heap allocations in `fill`, explicit `reset`/`seek`,
+and optional `Envelope` attack/release ramps instead of implicit block-edge
+fades.
 
 Icon shapes are `circle`, `seed` and `spark`. Each is an original harmonic contour;
 size sets the canvas and phase rotates it in radians. SVG uses numeric geometry
@@ -26,9 +31,22 @@ from a temporary sibling file. Exit codes: 0 success, 2 input, 3 output I/O.
 The library exposes the same primitives:
 
 ```rust
-use jalapeno::{audio::Tone, visual::Icon};
+use jalapeno::{
+    audio::{Envelope, StreamConfig, Tone, ToneStream},
+    visual::Icon,
+};
 let mut wav = Vec::new();
 Tone::default().write_wav(&mut wav)?;
+let mut stream = ToneStream::new(&StreamConfig {
+    envelope: Envelope::new(0.005, 0.02),
+    ..StreamConfig::default()
+})?;
+let mut mono = [0.0f32; 256];
+stream.fill(&mut mono);
+// Applications (for example Godot AudioStreamGeneratorPlayback) own stereo
+// interleaving/panning, mixing, spatialization and bounded-queue scheduling:
+let stereo: Vec<[f32; 2]> = mono.iter().map(|&s| [s, s]).collect();
+assert_eq!(stereo.len(), 256);
 let svg = Icon::default().svg()?;
 let contour = Icon::default().points(128)?;
 # Ok::<(), std::io::Error>(())
