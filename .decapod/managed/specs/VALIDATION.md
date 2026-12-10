@@ -97,7 +97,7 @@ readiness before a PR. The tracked `repo.pr-readiness.v1` contract binds reviewe
 workflow/source and command digests, standardized installed tool paths and the
 Rust/Python/linker/SDK closure. `scripts/prepare-proof.py` stages existing trusted
 Rust tools outside the checkout; it performs no build or validation. The current
-native Decapod profile supports macOS ARM64 with standard Xcode and Rust 1.99.0.
+native Decapod profile supports macOS ARM64 with standard Xcode and Rust 1.99.1.
 It makes no hosted matrix or release assurance claim.
 
 GitHub PR review remains the acceptance boundary. Publication is disabled.
