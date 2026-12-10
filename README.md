@@ -72,7 +72,7 @@ the same script on Linux, macOS and Windows. This first pass has no engine or
 release assurance claim.
 
 Decapod's reviewed local readiness profile currently targets macOS ARM64 with
-Xcode at its standard location and Rust 1.99.0 (`b940084d7`). To prepare it:
+Xcode at its standard location and Rust 1.99.1 (`58cf8f9c3`). To prepare it:
 
 ```sh
 python3 scripts/prepare-proof.py
