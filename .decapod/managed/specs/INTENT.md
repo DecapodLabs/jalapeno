@@ -18,12 +18,17 @@ the reviewed release PR, required credentials and successful release workflow.
 ## Scope
 
 The latest user clarification asks for a tight functional solution: tones and
-icons. This first pass now implements a dependency-free Rust library and CLI:
-`audio::Tone` streams additive mono PCM16 WAV and `visual::Icon` produces sampled
-harmonic geometry and SVG. `src/main.rs` exposes `tone` and `icon`, plus help and
-version. Tests exercise the exported formats and underlying math. The Cargo
-package and native CLI distribution are prepared for an initial `0.0.1` release;
-no publication or release artifact exists yet.
+icons, now extended with stateful raw-float block synthesis for live engine
+audio integration (GitHub issue `#4`). The dependency-free Rust library and CLI
+implement `audio::Tone` (streaming additive mono PCM16 WAV), `audio::ToneStream`
+with `audio::StreamConfig` and `audio::Envelope` (allocation-free stateful mono
+`f32` block synthesis with retained phase, explicit reset/seek, and configurable
+attack/release for live consumers such as Godot's `AudioStreamGeneratorPlayback`),
+and `visual::Icon` (sampled harmonic geometry and SVG). `src/main.rs` exposes
+`tone` and `icon`, plus help and version. Tests exercise the exported formats,
+live block synthesis, and underlying math. The Cargo package and native CLI
+distribution are prepared for `0.0.1`+; no engine dependency or publication
+from feature branches is introduced.
 
 The earlier direction to account for the whole prompt remains in force: broader
 music, visual, recipe and engine requirements below remain roadmap. Release
@@ -108,11 +113,19 @@ These declarations select authoring and proof obligations; they do not attest im
 
 <!-- decapod:declared-capabilities:end -->
 
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Tracked significant codebase files: 14 across `.github/` (4), `Cargo.lock/` (1), `Cargo.toml/` (1), `README.md/` (1), `scripts/` (2), `src/` (4), `tests/` (1)
+- Core modules: 4 | Workflows: 4 | Integration targets: 1
+<!-- decapod:codebase-contract:end -->
+
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e`
+- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

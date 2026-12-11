@@ -9,7 +9,12 @@ The required current check is `python3 scripts/check.py`:
 3. `cargo test --workspace --all-features` and a locked binary build.
 4. Mathematical/export tests for frequency, partials, headroom, zero endpoints,
    continuity, silence, Nyquist omission, determinism, resource/numeric rejection,
-   bounded WAV writes and writer failures; distinct, bounded, closed rotating icons.
+   bounded WAV writes and writer failures; stateful `ToneStream` block-splitting
+   invariance (128/256/irregular blocks), empty-slice no-op, reset/seek accuracy,
+   continuous phase without block-edge fades, explicit attack/release envelopes
+   (including mid-attack release), WAV interior parity, and sustained bounded-queue
+   Godot-style streaming with measurable underrun accounting; distinct, bounded,
+   closed rotating icons.
 5. Native CLI smoke: decode generated WAV using Python's wave/struct and SVG using
    ElementTree, check output content, repeated-input bytes, input errors, duplicate
    options, no unintended files and preservation of an existing destination.
@@ -68,15 +73,19 @@ measured need. No such measurements exist for this scaffold.
 The prompt is preserved as an actionable engineering brief, not evidence that
 those future capabilities are already delivered.
 
+<!-- decapod:codebase-contract:start -->
 
+## Codebase Contract Snapshot
 
-
+- CI workflows (4): `.github/workflows/ci.yml`, `.github/workflows/decapod-validate.yml`, `.github/workflows/release-plz.yml`, `.github/workflows/release.yml`
+- Integration test targets (1): `tests/synthesis.rs`
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e`
+- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

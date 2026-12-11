@@ -3,17 +3,20 @@
 ## Threat Model
 
 `src/main.rs` accepts local options and writes caller-selected output paths.
-The core validates finite numbers and explicit duration, rate, harmonic, work,
-canvas, phase and sample-count bounds. SVG emits numeric paths and fixed markup;
-no user strings are embedded. WAV export streams bounded scratch to a writer.
-There is no network, plugin loading, external code evaluation, credentials or
-recipe parser. `src/lib.rs` forbids unsafe code; `Cargo.toml` has no dependencies
-and whitelists only source, tests, license and README in the crate archive. The
-release workflow is the only publishing path. It runs on `main`, serializes
-release jobs, uses the shared scoped release-manager GitHub App and the Actions
-`release` environment, and requires merging a release-plz PR before crate
-publication. The initial release uses a crates.io API token; OIDC Trusted
-Publishing is a later migration after `0.0.1` exists.
+The core validates finite numbers and explicit duration, rate, harmonic,
+envelope (`0..=60` s), work, canvas, phase and sample-count bounds before
+export or playback. SVG emits numeric paths and fixed markup; no user strings
+are embedded. WAV export streams bounded scratch to a writer, and
+`audio::ToneStream` stores up to 32 pre-filtered partials inline with zero heap
+allocation, file I/O or blocking work in `fill`. There is no network, plugin
+loading, external code evaluation, credentials or recipe parser. `src/lib.rs`
+forbids unsafe code; `Cargo.toml` has no dependencies and whitelists only
+source, tests, license and README in the crate archive. The release workflow is
+the only publishing path. It runs on `main`, serializes release jobs, uses the
+shared scoped release-manager GitHub App and the Actions `release` environment,
+and requires merging a release-plz PR before crate publication. The initial
+release uses a crates.io API token; OIDC Trusted Publishing is a later migration
+after `0.0.1` exists.
 
 The CLI uses create-new temporary files and non-replacing hard-link installation.
 It preserves an existing destination, including a symlink, and returns errors for
@@ -59,13 +62,18 @@ release workflow is not exposed to pull-request code and does not publish from
 arbitrary `main` changes. Do not publish from an unreviewed feature branch or
 replace a taken crate name silently. MIT licensing is in `LICENSE`.
 
+<!-- decapod:codebase-contract:start -->
 
+## Codebase Contract Snapshot
+
+- Security/policy/auth surfaces (0): none detected
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `efd11ee45e79cb3222dc6f98a8597871b16cef3e293daa4feaa8f652576d0a5e`
+- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

@@ -8,10 +8,10 @@
 !.decapod/managed/Dockerfile.decapod
 !.decapod/managed/specs/
 !.decapod/managed/specs/*.md
-!.decapod/managed/specs/.manifest.json
 /target/
 *.tmp
 *.log
 .DS_Store
 .env
 
+!.decapod/managed/.manifest.json
