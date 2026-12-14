@@ -159,6 +159,15 @@
         "CHANGELOG.md",
         "Cargo.toml"
       ]
+    },
+    {
+      "id": "ci-decapod-pin-and-digest",
+      "summary": "Pin Decapod Validate CI to AGENTS.md release header, normalize .decapod/managed/.manifest.json timestamp, and reconcile reviewed_sources_digest for v0.0.2",
+      "input_digest": "sha256:48ec4ab48e1b49ef2006d9614ec44d6ecfdaa23d4c0a321343f44aacc1b79ed5",
+      "proof_refs": [
+        ".decapod/config.toml",
+        ".github/workflows/decapod-validate.yml"
+      ]
     }
   ],
   "intents": {
