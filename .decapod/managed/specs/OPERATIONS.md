@@ -5,8 +5,10 @@
 Run the tone and icon commands documented in README and INTERFACES. Rust callers
 use `audio::Tone`, `audio::ToneStream` (`StreamConfig`, `Envelope`) and
 `visual::Icon`. The program needs no runtime services or external codecs.
-`Cargo.toml` is prepared as `0.0.1`; no engine dependency is added and
-publication remains gated by the release workflow.
+`Cargo.toml` and `Cargo.lock` are bumped to `0.0.2` (with `CHANGELOG.md`
+recording the `0.0.2` release of `audio::ToneStream` live block synthesis); no
+engine dependency is added and publication remains gated by merging the
+`release-plz-*` PR into `main`.
 
 Run `python3 scripts/check.py` for fmt, clippy, unit/property checks and decoded
 WAV/SVG CLI smoke checks. It also packages the exact crate source set and runs
@@ -53,16 +55,24 @@ The dist workflow also has reviewed permission, concurrency and retry-safety edi
 `allow-dirty` records this deliberate difference from cargo-dist's generated
 template; review the edits against the generator whenever upgrading cargo-dist.
 
-The initial target is `0.0.1`, as explicitly requested. No tag or version history
-exists in the repository, and the crates.io index had no `jalapeno` entry at the
-time of this check; this is availability evidence, not a name reservation. Before first publication,
-the release environment needs a scoped `CARGO_REGISTRY_TOKEN`; the GitHub App
-credentials have been shared with this repository for PR/tag operations. Add
-required environment reviewers if a separate deployment approval is wanted.
-crates.io Trusted Publishing cannot be configured until
-the crate has its initial manual publication, so the first release uses that
-credential; configure OIDC for subsequent releases as a separate reviewed update.
-Publication is never performed directly from a feature branch.
+The initial `0.0.1` crate and `v0.0.1` GitHub release were published on
+2026-10-25 via the release-plz + cargo-dist pipeline. The automated `0.0.2`
+`release-plz-*` PR (#6, commit `1f3c15f`) bumped `Cargo.toml`, `Cargo.lock`,
+and `CHANGELOG.md` without resetting Decapod PR governance or recording
+checkpoints, so this replacement governed PR reauthors the `0.0.2` version bump
+and changelog from `main` with full checkpoint history, `history-recovery`
+evidence, and living-spec updates. Because `.github/workflows/release-plz.yml`
+restricts its post-merge `validate-merged-release` and `publish` jobs to merged
+`release-plz-*` PRs authored by `decapod-release-manager[bot]`, merging a
+non-bot replacement PR updates `main` to `0.0.2` without automatically
+publishing to crates.io or pushing a `v0.0.2` tag; crate publication remains
+gated by the authorized release boundary. `.github/workflows/decapod-validate.yml`
+pins `cargo-binstall` to the Decapod release declared in `AGENTS.md` and
+normalizes `generated_at` in `.decapod/managed/.manifest.json` so PR validation
+remains deterministic against the repository's pinned release. Publication is
+never performed directly from a feature branch, and migrating from
+`CARGO_REGISTRY_TOKEN` to crates.io OIDC Trusted Publishing remains a separate
+reviewed follow-up.
 
 The pipeline must continue to provide:
 
@@ -80,13 +90,11 @@ The pipeline must continue to provide:
 - A small published core with no engine/heavy tooling dependencies; adapters can
   version independently and remain unpublished initially.
 
-On 2026-10-24 the exact `jalapeno` registry API and sparse-index entries returned
-404. This observation is not a name reservation; recheck at first publication.
-Do not silently rename if it becomes occupied. The requested initial version is
-`0.0.1`; subsequent versions follow Conventional Commits from that base. Review
-authentication availability,
-registry ownership, release environment and any configured reviewer gate before
-enabling publishing.
+`v0.0.1` established the initial published `jalapeno` crate baseline on
+2026-10-25; subsequent versions (starting with `0.0.2`) follow Conventional
+Commits from that base through reviewed `release-plz-*` PRs. Review
+authentication availability, registry ownership, release environment and any
+configured reviewer gate before publishing.
 
 ## Future documentation and recovery
 
@@ -109,7 +117,7 @@ claiming a publication occurred.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
+- Repository signal fingerprint: `2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

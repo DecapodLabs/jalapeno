@@ -2,8 +2,8 @@
 
 ## Current Facts
 
-`Cargo.toml` defines one Rust 2024 package named `jalapeno`, prepared as version
-`0.0.1`, with no dependencies and a narrow source whitelist for publication.
+`Cargo.toml` defines one Rust 2024 package named `jalapeno`, at version
+`0.0.2`, with no dependencies and a narrow source whitelist for publication.
 `src/lib.rs` exposes `audio` and `visual` under `#![forbid(unsafe_code)]`.
 `audio::Tone` validates parameters and streams additive mono PCM16 WAV, and can
 prepare an `audio::ToneStream` via `Tone::stream` / `Tone::stream_with_envelope`.
@@ -95,8 +95,10 @@ cargo-dist owns GitHub release artifacts. Its 0.32.0 `release.yml` builds shell
 and PowerShell installers, platform archives and checksums for configured
 targets. Reviewed local edits scope permissions, serialize releases and make
 GitHub release upload retries idempotent; `dist-workspace.toml` requires these
-edits to be reviewed on cargo-dist upgrades. No release has been published and
-there is no engine plugin.
+edits to be reviewed on cargo-dist upgrades. `v0.0.1` is published on crates.io
+and GitHub Releases, `0.0.2` is reauthored in a Decapod-governed PR superseding
+uncheckpointed `release-plz` PR #6 (leaving crates.io/tag publication gated by
+the release authority), and there is still no engine plugin.
 
 ## Data and Contracts
 
@@ -108,9 +110,10 @@ and SEMANTICS. Existing output paths are never replaced by the CLI.
 
 ## Delivery Plan
 
-Complete tones/icons and exact-candidate proof first. The current follow-up
-prepares the initial crate release. Then add reusable richer synthesis, recipes
-and composition, the full menu demo, and engines.
+Complete tones/icons, live `ToneStream` raw-float block synthesis, and
+exact-candidate proof first, shipping `0.0.2` through the reviewed release
+pipeline. Then add reusable richer synthesis, recipes and composition, the full
+menu demo, and engines.
 
 ## Risks and Mitigations
 
@@ -132,7 +135,7 @@ protect real behavior. Specs distinguish the original roadmap from current code.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
+- Repository signal fingerprint: `2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

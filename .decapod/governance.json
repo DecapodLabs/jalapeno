@@ -1,8 +1,17 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "5c7694f8d7e84b16fd6227887fd58d7262e8e2b2",
+    "accepted_commit": "78d8b4e81d48d17025cf2f7e633a578445823287",
     "unresolved": {
+      "claim:claim:stateful-float-stream": {
+        "falsifier": "Chunked vs single-block rendering diverges beyond numerical tolerance, empty slices advance state, reset/seek or attack/release fails continuity/reproducibility, invalid config is accepted, near-Nyquist partials leak, or bounded-queue streaming requires temporary WAV export.",
+        "proof_refs": [
+          "scripts/check.py",
+          "tests/synthesis.rs"
+        ],
+        "statement": "ToneStream validates configuration before playback, renders allocation-free mono f32 blocks with retained phase across arbitrary block sizes, preserves Nyquist omission and bounded gain headroom, and supports explicit reset, seek, and attack/release envelopes without implicit block-edge fades.",
+        "status": "open"
+      },
       "claim:core-contract": {
         "falsifier": "Tone/icon exports fail decoded format, mathematical, resource, input or output-preservation checks, or specs misstate current scope",
         "proof_refs": [
@@ -11,73 +20,167 @@
         ],
         "statement": "The dependency-free Rust library and CLI generate bounded additive PCM WAV tones and harmonic SVG icons, with decoded-export and numerical tests; the rest of the original brief remains roadmap.",
         "status": "open"
+      },
+      "history-recovery:1f3c15f290791d90b9e5ab70f4b96306f487918f": {
+        "actor": "antigravity-eco-issues",
+        "assessment": {
+          "base_commit": "5c7694f8d7e84b16fd6227887fd58d7262e8e2b2",
+          "disposition": "unproven_history",
+          "findings": [
+            {
+              "code": "GOVERNANCE_CHECKPOINT_MISSING",
+              "commit": "1f3c15f290791d90b9e5ab70f4b96306f487918f",
+              "detail": "GOVERNANCE_CHECKPOINT_MISSING: commit 1f3c15f290791d90b9e5ab70f4b96306f487918f needs a new checkpoint bound to its exact material tree and governance inputs",
+              "disposition": "unproven_history",
+              "expected_input_digest": "sha256:0fcbab3bde0cc6322ea581b9a97e8cc0672640642dafc6e62b044f7d6724cf20",
+              "obligation": "checkpoint_for_material",
+              "prior_event_can_be_regenerated": false,
+              "recovery": "A checkpoint written now cannot establish that this immutable commit carried a checkpoint. Preserve the source ref and evidence; create a fresh claimed workspace from the accepted target, reauthor the reviewed material with current intent/spec reviews and checkpoints, and rerun independent validation. No current policy authorizes a candidate-local history waiver.",
+              "tree": "d604bf1e99f2aa1aef2a4e82dd15cb3a14e7d32a"
+            }
+          ],
+          "head_commit": "1f3c15f290791d90b9e5ab70f4b96306f487918f",
+          "history_proven": false,
+          "inspection_complete": true,
+          "publication_ready": false,
+          "schema": "decapod.checkpoint-history.v1",
+          "scope": "checkpoint_history",
+          "verified_commits": [
+            "9df66ad2a4323fea0c470e34f69b6ef32e906035",
+            "5a97d5dbc0f84188629dc496316f5935f52ffad9",
+            "4ea171bd6b7f3e37128cade290e2e6768755036c",
+            "88bdb4da9b2a088d670ffe9d0def92a454c13bce",
+            "e0cab1d512d7727982ff86e054733fb7da9bbaab",
+            "9e3e0406beceb2c18f5199f37a889ba80e1ea231",
+            "3a81448abec00fa7377b1e3543f133f02aff006c",
+            "688bed7eb605193d10eaddf1deb3c76be142754f",
+            "5e0db172591e3646ac96fd5917bdbdb46821022a",
+            "6956755a6db97423239a8b3c8704fc8d766087aa",
+            "df0645e5e4833e686194862eda17eba0890b1ac8",
+            "38e60286e876009874be737f5d812d4146724965",
+            "32129518955028db26f95349d20ef1214e1afa05",
+            "099f648840e84997e98da2eea1390025a56c409f",
+            "e5131c54c83c7a43d7d7fdad1220a4cbefb9d142",
+            "befe2cb1da4f74dbd171bc0a15093900206d59fa",
+            "dea5447e21d9dd929709b8d69035e63c7adb36f0",
+            "614c21020ff5bd546319fee26fd515c29a13d263",
+            "6fbf8cce13ab4dff17e6b0af1f5ab58f9e4d8987",
+            "16c92c99e28cd83cf7dc387c065393f96f24eec3",
+            "837d3011035a2acd402f93b6d4c190184a848970",
+            "022b4551f09acec565eeab0d857dde45088f1edc",
+            "7d904ea3a946570e2f1d683b29093ef966e99714",
+            "0afe55b4cfc6ef551d59eca71d552fef1d295117",
+            "c3478ee2e66d57b77fab9d17ad74e85ea16df12e",
+            "5fdcba8c366f84ca75e0ebfe802b09b0a10db33c",
+            "7a22d6cc3cb9ac0fe8968057a4100c500a37294c",
+            "b54411b95af2bd938be0ff0370d0c7d39dc1feb9",
+            "f3e2b3cf58f9c4a64cf18ba07149a2c6b61c4b14",
+            "31fdbbf05293f0586762a8f5f790299f71fd768f",
+            "2e15a950390159f5f5779e9401eec2526509f187",
+            "225c75fec1af7c23ea33c0eb57778d271a05e2e5",
+            "f5461960f79c1736848b13bbd36acc51c50aec35",
+            "4cc48af0ae62c04e5879c3d3f5b03f1ca7676cea",
+            "a07ec757c84e5cbb8d4a62b974d7f769218931fb",
+            "c35fcf3234de620fc939033c87106bde50f3fbcb",
+            "71e0ad15f0d390b17a8f81a643a46233376ba565",
+            "949968aa6600c15d092da65cdf5825ba09bbea8a",
+            "90e55c042f55e9917a08e417f938716c83f844e2",
+            "30e5de5d84d0678f2fcc47c63bbac80d4c7cb930",
+            "138c3c33a428d6b2a99d5e0fd49bdde37597c87d",
+            "0c1b832ff82b6f52d9c250a398af1dd1a15532e2",
+            "291328fcedb54d9a3dcbef07f3df51435031b5df",
+            "d01b6ae97e61a7dfb4134469062caa5ae5a55fe6",
+            "53f23cbb22b99bfc2430a840310ec7923e625f39",
+            "b0ee4a034518370b8fbefc02c399b6a866c84ebe",
+            "60cc822c1ab049144b3b4116b6df44867fd818a3",
+            "d953dbd341f2e4ad684992291f8ff90414d00baf",
+            "4c1f6e5709600e2075e5df48471c5afbd15f372e",
+            "901604bdac43070c90db88c71be8d51dcdc6711a",
+            "b5fa65107947cbaf7192c834425aad48354f2cca",
+            "614412a8e7c172b2be33b2e6ee7c9413950d1c53",
+            "35be183dadf35181c7cfb54c5ffc2ea586fd1c11",
+            "bc16e839425e714be9f40b8d863d884126952768",
+            "48d0220dacbbf33f3b5214e88a9ad04362f3e686",
+            "76f86c6a97ce50fa51f3558145cc9e8bbbb950f1",
+            "b0e525ae22b70fec80936b6c15e00e1f0d5f1ff8",
+            "aadb055c4cdbb0c080e68585d407e4a4cafac1df",
+            "d0e381154e71ac7c5d3ad0a1c90c1528a84f8f6f",
+            "5056faa103c97fa731e7900679db0fc15b6c9516",
+            "78d8b4e81d48d17025cf2f7e633a578445823287"
+          ]
+        },
+        "authority": "current_task_custody_only",
+        "destination_base": "78d8b4e81d48d17025cf2f7e633a578445823287",
+        "destination_change": "change_01M9SXME8YQGMGY8J3V5B18XK5",
+        "exception_authorized": false,
+        "exception_identity_assurance": "none",
+        "historical_proof": "not_proven",
+        "history_proven": false,
+        "policy_permits_exceptional_admission": false,
+        "reason": "PR #6 (release-plz-2026-12-11T10-39-01Z commit 1f3c15f) bumped Cargo.toml, Cargo.lock, and CHANGELOG.md to 0.0.2 without resetting PR governance or recording checkpoints, causing SPEC_REVIEW_DISPOSITION_MISMATCH in CI and GOVERNANCE_PR_BASE_MISMATCH locally. Preserving 1f3c15f untouched and reauthoring v0.0.2 in a fresh governed workstream.",
+        "recovery": "reauthor_and_obtain_fresh_proof",
+        "schema": "decapod.history-recovery.v1",
+        "source_commit": "1f3c15f290791d90b9e5ab70f4b96306f487918f",
+        "source_governance_blob": "225e018a247a1085c91a5112456a3a16440b6e80",
+        "source_tree": "d604bf1e99f2aa1aef2a4e82dd15cb3a14e7d32a"
       }
     }
   },
   "change": {
-    "id": "change_01M9GMGGRHAA2APY0RW4C62A7S",
-    "base_commit": "5c7694f8d7e84b16fd6227887fd58d7262e8e2b2",
+    "id": "change_01M9SXME8YQGMGY8J3V5B18XK5",
+    "base_commit": "78d8b4e81d48d17025cf2f7e633a578445823287",
     "target_base": "origin/main"
   },
   "claims": {
-    "claim:stateful-float-stream": {
-      "statement": "ToneStream validates configuration before playback, renders allocation-free mono f32 blocks with retained phase across arbitrary block sizes, preserves Nyquist omission and bounded gain headroom, and supports explicit reset, seek, and attack/release envelopes without implicit block-edge fades.",
-      "falsifier": "Chunked vs single-block rendering diverges beyond numerical tolerance, empty slices advance state, reset/seek or attack/release fails continuity/reproducibility, invalid config is accepted, near-Nyquist partials leak, or bounded-queue streaming requires temporary WAV export.",
+    "release-v0-0-2-governance": {
+      "statement": "The fresh governed v0.0.2 release PR preserves the exact Cargo.toml, Cargo.lock, and CHANGELOG.md changes from PR #6, pins Decapod Validate CI to the AGENTS.md release header and .decapod/managed/.manifest.json path, reconciles reviewed_sources_digest, updates affected living specs truthfully, and passes both full local decapod validate and GitHub Actions CI.",
+      "falsifier": "decapod validate fails locally or in GitHub Actions CI, checkpoint history verification fails, entrypoints/specs drift on validate --refresh-specs, or scripts/check.py fails on v0.0.2.",
       "status": "open",
       "proof_refs": [
-        "scripts/check.py",
-        "tests/synthesis.rs"
+        ".github/workflows/decapod-validate.yml",
+        "scripts/check.py"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "init-journal",
-      "summary": "chore(governance): initialize PR journal for issue #4",
-      "input_digest": "sha256:2907e49b8c281c162e3c04b004ca92578146bc22e47dc044be90c648ed3a2bc4",
+      "id": "decapod-release-surfaces-0-191-0",
+      "summary": "Refresh Decapod 0.191.0 entrypoints, Dockerfile pin, and managed manifest with fresh PR governance",
+      "input_digest": "sha256:733f51d52a48720d4ddd76fe9cd8dbdf9beddcbb9bad2f3cc1356ccb5cfcb493",
       "proof_refs": [
-        "tests/synthesis.rs"
+        ".decapod/managed/.manifest.json"
       ]
     },
     {
-      "id": "governance-spec-reviews",
-      "summary": "chore(governance): record canonical spec reviews and trajectory for issue #4",
-      "input_digest": "sha256:38e8f00289704301333a4724cca2944d8bd2b20ab30a46165f46159f045e2a7c",
+      "id": "release-v0-0-2-bump",
+      "summary": "Bump jalapeno package and lockfile to 0.0.2 and update CHANGELOG.md for v0.0.2",
+      "input_digest": "sha256:9fc05b758aac804c0d9758dbff0861e3f0e8111b7a132e4a47026363c0a79406",
       "proof_refs": [
-        "scripts/check.py",
-        "tests/synthesis.rs"
+        "CHANGELOG.md",
+        "Cargo.toml"
       ]
     },
     {
-      "id": "governance-spec-reviews-r2",
-      "summary": "chore(governance): refresh canonical spec reviews after entrypoint and manifest bump",
-      "input_digest": "sha256:59a312bbbe4f0b66b270b501cd16be87c08621fb4896a7d060a9088a0176c845",
+      "id": "ci-decapod-pin-and-digest",
+      "summary": "Pin Decapod Validate CI to AGENTS.md release header, normalize .decapod/managed/.manifest.json timestamp, and reconcile reviewed_sources_digest for v0.0.2",
+      "input_digest": "sha256:48ec4ab48e1b49ef2006d9614ec44d6ecfdaa23d4c0a321343f44aacc1b79ed5",
       "proof_refs": [
-        "scripts/check.py",
-        "tests/synthesis.rs"
+        ".decapod/config.toml",
+        ".github/workflows/decapod-validate.yml"
       ]
     },
     {
-      "id": "governance-spec-reviews-r3",
-      "summary": "chore(governance): record canonical spec reviews for Rust 1.99.1 proof profile and issue #4",
-      "input_digest": "sha256:e3cd883ad1a945863a711db2fad8964b438965f429ab59db8519b770b273fefd",
+      "id": "living-specs-v0-0-2",
+      "summary": "Update INTENT, ARCHITECTURE, OPERATIONS, VALIDATION, and SECURITY living specs for v0.0.2 release, refresh attestations/manifest, and bind canonical spec reviews",
+      "input_digest": "sha256:bd0e9880ac45a922a38b5f9128e95bb2956a6b15d21794349211d33893895cb7",
       "proof_refs": [
-        "scripts/check.py",
-        "tests/synthesis.rs"
-      ]
-    },
-    {
-      "id": "governance-spec-reviews-r4",
-      "summary": "chore(governance): record final canonical spec reviews for issue #4",
-      "input_digest": "sha256:6b847f7fc6444e3ca625082f6aa0b2d793cb82e9abb3a6776778b1e351045e8c",
-      "proof_refs": [
-        "scripts/check.py",
-        "tests/synthesis.rs"
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/VALIDATION.md"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M9GMGGRHAA2APY0RW4C62A7S": {
+    "intent:change_01M9SXME8YQGMGY8J3V5B18XK5": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -87,14 +190,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
+      "id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
-      "refined_intent": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
+      "raw_intent": "Resolve Decapod governance validation for release PR #6 (v0.0.2)",
+      "refined_intent": "Resolve Decapod governance validation for release PR #6 (v0.0.2)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -107,140 +210,135 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
+      "intent": "Reauthor the jalapeno v0.0.2 release bump (Cargo.toml, Cargo.lock, CHANGELOG.md) from PR #6 in a fresh Decapod-governed workstream, pin Decapod Validate CI to the AGENTS.md release header and current manifest path, reconcile reviewed_sources_digest, update affected living specs truthfully for v0.0.2, record canonical spec reviews and checkpoints, and pass local decapod validate and GitHub Actions CI.",
       "phases": [],
       "proof_hooks": [
-        "decapod validate"
+        "decapod validate",
+        "python3 scripts/check.py"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Documented ToneStream, StreamConfig, and Envelope fixed-inline runtime model and caller-owned stereo/mixing boundary.",
-          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
-          "spec_material_hash": "cfe67ed233eaf4d7bb71019259ae45f65a5ef26a4a5186ee9936f6ea4f408c05"
+          "reason": "Updated Cargo.toml package version to 0.0.2 and deployment topology to reflect published v0.0.1 and the governed replacement PR for v0.0.2.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "spec_material_hash": "59f488ce673b94510d98b3854529344825af98887fe28010ae66a2a632209177"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Documented public ToneStream, StreamConfig, Envelope, and Tone::stream/stream_with_envelope signatures, ownership, and validation contracts.",
-          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
+          "reason": "CLI and Rust public API interfaces are unchanged by the v0.0.2 version bump, changelog, and Decapod CI pinning; only attestation fingerprint refreshed.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
           "spec_material_hash": "078f16979e1bc2965df06e69ee2be0fd4c947baa38cc991440e75ed05f333f3f"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Updated current library surface list to include audio::ToneStream, StreamConfig, and Envelope while preserving the accepted Rust 1.99.0 native proof profile.",
-          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
-          "spec_material_hash": "d13de619bd437acedd18130cd097635983d35cd81d6b2ca67ced978c6698d224"
+          "reason": "Updated current development and release process prose for v0.0.2 bump, published v0.0.1 baseline, governed replacement PR history recovery, and decapod-validate.yml release pinning.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "spec_material_hash": "5525c84049ccf44c576a1bd4ce3425476abcdf123f1b91fde792487285aeaa3e"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Documented ToneStream pre-playback validation bounds (including 0..=60s envelopes), inline 32-partial storage, and zero allocation/I/O/unsafe code in fill.",
-          "reviewed_code_fingerprint": "97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c",
-          "reviewed_diff_fingerprint": "14a9acbc4b740df4ab99b02be6e2307dc64dedab676c0a45a8a32c58a8b2747e",
-          "spec_material_hash": "f7137676aa9fa47c6268234982082ce8fbc9a3e3e0ee6f0379b63a8d304aa8ee"
+          "reason": "Updated release custody wording from pre-0.0.1 to reflect published 0.0.1 and pending 0.0.2 release PR.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "spec_material_hash": "290eaa1305e4b59d17bc29a2e35d407397ea4255f51646b7458e1265c8305e00"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Stateful raw-float block synthesis for live Godot AudioStreamGenerator integration (#4)",
+      "title": "Resolve Decapod governance validation for jalapeno v0.0.2 release (superseding PR #6)",
       "todo_ids": [
-        "test_01m9gmdpkdthb4wg"
+        "code_01m9swj06tab4jam"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796929513Z"
+      "updated_at": "1797240135Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:8401c37074f9537bb68c7a863fa76867f485263e68fdab03c78228e43c564848",
+      "artifact_hash": "sha256:b8e56c91c46f8be0637192c3f6b4254db9ce4a18dd74bc66f2dc9afe42a5231c",
       "checks": [],
-      "current_phase": "intent",
+      "current_phase": "implementation",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
+            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
+            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9GMGGW0NPQ105CABHN3CFPG",
+            "detail": "trajectory:branch_01M9SXMEFX90CAK8D7B3JD7S99",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
+            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
             "kind": "trajectory_step_recorded",
             "sequence": 4
-          },
-          {
-            "detail": "trajectory:branch_01M9GMGGW0NPQ105CABHN3CFPG",
-            "event_id": "event:5",
-            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
-            "kind": "trajectory_step_recorded",
-            "sequence": 5
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 5,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9GMGGW0NPQ105CABHN3CFPG": {
+          "branch_01M9SXMEFX90CAK8D7B3JD7S99": {
             "evidence_only": true,
-            "id": "branch_01M9GMGGW0NPQ105CABHN3CFPG",
-            "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
+            "id": "branch_01M9SXMEFX90CAK8D7B3JD7S99",
+            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
             "steps": [
               {
-                "action": "trajectory.record",
+                "action": "implementation",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "src/audio.rs",
-                  "src/lib.rs",
-                  "tests/synthesis.rs",
-                  "README.md",
-                  "scripts/check.py",
-                  ".decapod/config.toml"
+                  "Cargo.toml",
+                  "Cargo.lock",
+                  "CHANGELOG.md",
+                  ".github/workflows/decapod-validate.yml",
+                  ".github/workflows/release-plz.yml",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  ".decapod/managed/specs/SEMANTICS.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/specs/README.md",
+                  "Cargo.toml",
+                  "Cargo.lock",
+                  "CHANGELOG.md",
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/.manifest.json",
+                  ".decapod/managed/Dockerfile.decapod",
+                  "AGENTS.md",
+                  "CLAUDE.md",
+                  "CODEX.md",
+                  "GEMINI.md"
                 ],
                 "proof_refs": [],
                 "scope": [
                   "root"
                 ],
                 "sequence": 4,
-                "validation_findings": []
-              },
-              {
-                "action": "trajectory.record",
-                "custody_event_id": "event:5",
-                "observations": [
-                  "src/audio.rs",
-                  "tests/synthesis.rs",
-                  "README.md",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/SEMANTICS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/SECURITY.md",
-                  ".decapod/managed/specs/README.md"
-                ],
-                "proof_refs": [],
-                "scope": [
-                  "root"
-                ],
-                "sequence": 5,
                 "validation_findings": []
               }
             ]
@@ -252,14 +350,6 @@
       "evidence": [],
       "inspected_files": [
         ".decapod/config.toml",
-        "README.md",
-        "scripts/check.py",
-        "src/audio.rs",
-        "src/lib.rs",
-        "tests/synthesis.rs"
-      ],
-      "intent_id": "intent:change_01M9GMGGRHAA2APY0RW4C62A7S",
-      "modified_files": [
         ".decapod/managed/specs/ARCHITECTURE.md",
         ".decapod/managed/specs/INTENT.md",
         ".decapod/managed/specs/INTERFACES.md",
@@ -268,9 +358,30 @@
         ".decapod/managed/specs/SECURITY.md",
         ".decapod/managed/specs/SEMANTICS.md",
         ".decapod/managed/specs/VALIDATION.md",
-        "README.md",
-        "src/audio.rs",
-        "tests/synthesis.rs"
+        ".github/workflows/decapod-validate.yml",
+        ".github/workflows/release-plz.yml",
+        "CHANGELOG.md",
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/.manifest.json",
+        ".decapod/managed/Dockerfile.decapod",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/decapod-validate.yml",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CODEX.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "GEMINI.md"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
@@ -278,10 +389,10 @@
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9GMGGW0NPQ105CABHN3CFPG",
+      "run_id": "branch_01M9SXMEFX90CAK8D7B3JD7S99",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "test_01m9gmdpkdthb4wg",
+      "task_id": "code_01m9swj06tab4jam",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

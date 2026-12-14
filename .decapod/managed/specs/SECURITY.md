@@ -14,9 +14,10 @@ forbids unsafe code; `Cargo.toml` has no dependencies and whitelists only
 source, tests, license and README in the crate archive. The release workflow is
 the only publishing path. It runs on `main`, serializes release jobs, uses the
 shared scoped release-manager GitHub App and the Actions `release` environment,
-and requires merging a release-plz PR before crate publication. The initial
-release uses a crates.io API token; OIDC Trusted Publishing is a later migration
-after `0.0.1` exists.
+and requires merging a release-plz PR before crate publication. Published
+releases (`0.0.1`, and the pending `0.0.2` release PR) currently use a scoped
+crates.io API token in the `release` environment; migrating to OIDC Trusted
+Publishing remains a separate reviewed follow-up.
 
 The CLI uses create-new temporary files and non-replacing hard-link installation.
 It preserves an existing destination, including a symlink, and returns errors for
@@ -73,7 +74,7 @@ replace a taken crate name silently. MIT licensing is in `LICENSE`.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
+- Repository signal fingerprint: `2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

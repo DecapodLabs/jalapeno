@@ -29,7 +29,14 @@ jobs:
         uses: cargo-bins/cargo-binstall@main
       - name: Install Decapod
         if: steps.cache_decapod_tools.outputs.cache-hit != 'true'
-        run: cargo binstall --no-confirm decapod
+        run: |
+          set -euo pipefail
+          DECAPOD_VERSION=$(sed -n 's/^<!-- decapod-release: \([^ ]*\) -->$/\1/p' AGENTS.md | head -n 1)
+          if [ -n "${DECAPOD_VERSION}" ]; then
+            cargo binstall --no-confirm "decapod@${DECAPOD_VERSION}"
+          else
+            cargo binstall --no-confirm decapod
+          fi
       - name: Decapod Validate
         env:
           # Bind validation to the immutable provider range. Never substitute
@@ -54,13 +61,14 @@ jobs:
         # entrypoint, Dockerfile, or manifest hash drift fails CI.
         run: |
           set -euo pipefail
-          MANIFEST=".decapod/managed/specs/.manifest.json"
-          if git cat-file -e "HEAD:${MANIFEST}" 2>/dev/null && [ -f "${MANIFEST}" ]; then
-            OLD=$(git show "HEAD:${MANIFEST}" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)
-            if [ -n "${OLD}" ]; then
-              sed -i "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"${OLD}\"/" "${MANIFEST}"
+          for MANIFEST in ".decapod/managed/.manifest.json" ".decapod/managed/specs/.manifest.json"; do
+            if git cat-file -e "HEAD:${MANIFEST}" 2>/dev/null && [ -f "${MANIFEST}" ]; then
+              OLD=$(git show "HEAD:${MANIFEST}" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)
+              if [ -n "${OLD}" ]; then
+                sed -i "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"${OLD}\"/" "${MANIFEST}"
+              fi
             fi
-          fi
+          done
           if ! git diff --exit-code -- . ':!.decapod/governance.json'; then
             echo "::error::Release-bound or living-spec drift after validate --refresh-specs."
             echo "Commit regenerated entrypoints and .decapod/managed/specs from the evaluating binary."
