@@ -168,6 +168,15 @@
         ".decapod/config.toml",
         ".github/workflows/decapod-validate.yml"
       ]
+    },
+    {
+      "id": "living-specs-v0-0-2",
+      "summary": "Update INTENT, ARCHITECTURE, OPERATIONS, VALIDATION, and SECURITY living specs for v0.0.2 release, refresh attestations/manifest, and bind canonical spec reviews",
+      "input_digest": "sha256:bd0e9880ac45a922a38b5f9128e95bb2956a6b15d21794349211d33893895cb7",
+      "proof_refs": [
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/VALIDATION.md"
+      ]
     }
   ],
   "intents": {
@@ -208,6 +217,40 @@
         "python3 scripts/check.py"
       ],
       "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Updated Cargo.toml package version to 0.0.2 and deployment topology to reflect published v0.0.1 and the governed replacement PR for v0.0.2.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "spec_material_hash": "59f488ce673b94510d98b3854529344825af98887fe28010ae66a2a632209177"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "CLI and Rust public API interfaces are unchanged by the v0.0.2 version bump, changelog, and Decapod CI pinning; only attestation fingerprint refreshed.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "spec_material_hash": "078f16979e1bc2965df06e69ee2be0fd4c947baa38cc991440e75ed05f333f3f"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "Updated current development and release process prose for v0.0.2 bump, published v0.0.1 baseline, governed replacement PR history recovery, and decapod-validate.yml release pinning.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "spec_material_hash": "5525c84049ccf44c576a1bd4ce3425476abcdf123f1b91fde792487285aeaa3e"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Updated release custody wording from pre-0.0.1 to reflect published 0.0.1 and pending 0.0.2 release PR.",
+          "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
+          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "spec_material_hash": "290eaa1305e4b59d17bc29a2e35d407397ea4255f51646b7458e1265c8305e00"
+        }
+      ],
       "state": "APPROVED",
       "stop_conditions": [],
       "title": "Resolve Decapod governance validation for jalapeno v0.0.2 release (superseding PR #6)",
@@ -216,15 +259,15 @@
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797240062Z"
+      "updated_at": "1797240135Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b690ab9968c975256d93f7eebf0bd54647f9d5af139146df0f894f3caf4505dd",
+      "artifact_hash": "sha256:b8e56c91c46f8be0637192c3f6b4254db9ce4a18dd74bc66f2dc9afe42a5231c",
       "checks": [],
-      "current_phase": "intent",
+      "current_phase": "implementation",
       "custody": {
         "events": [
           {
@@ -238,19 +281,108 @@
             "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
             "kind": "refined",
             "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9SXMEFX90CAK8D7B3JD7S99",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
           }
         ],
         "knowledge_candidates": [],
-        "next_sequence": 3,
+        "next_sequence": 4,
         "schema_version": "1.1.0",
-        "trajectories": {}
+        "trajectories": {
+          "branch_01M9SXMEFX90CAK8D7B3JD7S99": {
+            "evidence_only": true,
+            "id": "branch_01M9SXMEFX90CAK8D7B3JD7S99",
+            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+            "steps": [
+              {
+                "action": "implementation",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "Cargo.toml",
+                  "Cargo.lock",
+                  "CHANGELOG.md",
+                  ".github/workflows/decapod-validate.yml",
+                  ".github/workflows/release-plz.yml",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  ".decapod/managed/specs/SEMANTICS.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/specs/README.md",
+                  "Cargo.toml",
+                  "Cargo.lock",
+                  "CHANGELOG.md",
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/VALIDATION.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/managed/.manifest.json",
+                  ".decapod/managed/Dockerfile.decapod",
+                  "AGENTS.md",
+                  "CLAUDE.md",
+                  "CODEX.md",
+                  "GEMINI.md"
+                ],
+                "proof_refs": [],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
       },
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [],
-      "inspected_files": [],
+      "inspected_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/SEMANTICS.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/decapod-validate.yml",
+        ".github/workflows/release-plz.yml",
+        "CHANGELOG.md",
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
       "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
-      "modified_files": [],
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/.manifest.json",
+        ".decapod/managed/Dockerfile.decapod",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".decapod/managed/specs/VALIDATION.md",
+        ".github/workflows/decapod-validate.yml",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CLAUDE.md",
+        "CODEX.md",
+        "Cargo.lock",
+        "Cargo.toml",
+        "GEMINI.md"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],

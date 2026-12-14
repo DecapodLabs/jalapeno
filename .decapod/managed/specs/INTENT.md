@@ -9,11 +9,11 @@ are analogous to FFmpeg, applied to procedural audiovisual generation. The centr
 model is mathematical asset descriptions rendered deterministically ahead of time
 or at runtime, with no conventional asset files required by synthesis itself.
 
-Developers should eventually install the `jalapeno` CLI with `cargo install
-jalapeno`, depend on the crate with `cargo add jalapeno`, or embed the same Rust
-algorithms in Godot, Unity, Unreal or a custom application. These install commands
-are future goals beyond the initial `0.0.1` crate. Publication remains gated on
-the reviewed release PR, required credentials and successful release workflow.
+Developers can install the published `0.0.1` crate/CLI or target the upcoming
+`0.0.2` release (`cargo install jalapeno`, `cargo add jalapeno`), and should
+eventually embed the same Rust algorithms in Godot, Unity, Unreal or a custom
+application. Each release publication remains gated on the reviewed
+`release-plz-*` PR, required credentials and successful release workflow.
 
 ## Scope
 
@@ -93,8 +93,9 @@ coefficients and proprietary material must not be copied or published.
 
 ## Stages and non-goals
 
-This stage: working additive tones and harmonic icons, decoded-export checks,
-faithful full product context, and a release pipeline prepared for `0.0.1`.
+This stage: working additive tones, stateful `audio::ToneStream` raw-float block
+synthesis, harmonic icons, decoded-export checks, faithful full product context,
+and the `0.0.2` release PR following the published `0.0.1` baseline.
 Next: richer reusable synthesis, versioned recipes and composition, then the full
 menu demonstration and engine integrations. Full typography,
 heavier acceleration and advanced audiovisual composition remain later milestones.
@@ -125,7 +126,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
+- Repository signal fingerprint: `2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

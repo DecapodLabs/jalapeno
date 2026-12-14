@@ -85,7 +85,7 @@ those future capabilities are already delivered.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `97e6041dca0a375ed5fe8092a0184451c07e23cf031e6f35b213293819d0651c`
+- Repository signal fingerprint: `2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932`
 - Significant implementation surfaces: `.github/` (4 files), `Cargo.lock/` (1 files), `Cargo.toml/` (1 files), `README.md/` (1 files), `scripts/` (2 files), `src/` (4 files), `tests/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
@@ -100,9 +100,15 @@ Rust tools outside the checkout; it performs no build or validation. The current
 native Decapod profile supports macOS ARM64 with standard Xcode and Rust 1.99.0.
 It makes no hosted matrix or release assurance claim.
 
-GitHub PR review remains the acceptance boundary. Publication is disabled.
-Neither project-check nor directly running the test script substitutes for full
-Decapod readiness. A failed gate must be repaired and rerun on the exact candidate.
+GitHub PR review remains the acceptance boundary; merging a validated
+`release-plz-*` PR triggers post-merge three-OS verification and publication.
+`.github/workflows/decapod-validate.yml` installs the exact Decapod release
+pinned in `AGENTS.md` and normalizes `generated_at` in
+`.decapod/managed/.manifest.json` before checking for release-bound or
+living-spec drift, preventing false CI failures when newer Decapod releases
+appear on crates.io. Neither project-check nor directly running the test script
+substitutes for full Decapod readiness. A failed gate must be repaired and rerun
+on the exact candidate.
 
 ## Evidence Artifacts
 
