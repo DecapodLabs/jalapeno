@@ -74,6 +74,33 @@ are introduced.
 The diagram above describes current execution in one local process. The planned
 core/adapter topology in Direction is future work, with no runtime network links.
 
+### Decapod Governance & State Topology (`v0.204.0`, `#8`)
+
+Repository governance follows Decapod's four-plane Terraform state/ops separation
+(`[repo].backend = "local"`, `[state].backend = "sidecar"`, `private_only = true`):
+
+- **Plane 1 (Project repository — declarative contract & signed specs):**
+  `DecapodLabs/jalapeno` tracks `.decapod/config.toml`, `.decapod/governance.json`,
+  and `.decapod/managed/specs/*`.
+- **Planes 2 & 3 (Memoria sidecar repository — orchestration, knowledge & audit archive):**
+  Private sibling bare Git repository `DecapodLabs/jalapeno.decapod` (local sibling
+  `<parent>/jalapeno.decapod`, remote `https://github.com/DecapodLabs/jalapeno.decapod.git`,
+  `private_only = true`), hosting `refs/decapod/frontier/active`, `refs/decapod/meta/manifest`,
+  remote-CAS `refs/decapod/leases/*`, `refs/decapod/governance/*`, and the 36 verified
+  `refs/decapod/migration/sqlite-export/*` table exports (38 refs pushed at cutover;
+  `179,745` bytes raw Git objects / `1.3 MiB` on disk).
+- **Plane 4 (Host-local custody witnesses — never committed):**
+  Gitignored `.decapod/data/witnesses.db` (0 legacy witnesses migrated; never pushed to
+  either `DecapodLabs/jalapeno` or `DecapodLabs/jalapeno.decapod`).
+- **Retired SQLite baseline:** Legacy `.decapod/data/decapod.db` (`7,188,480` bytes /
+  `6.9 MiB`, SHA-256 `fac386744f84b46a2912882889574e65d5395e31f6509477548934439a94f30c`)
+  was migrated via `decapod state migrate` (`v0.204.0`) and retired to gitignored local
+  backup `.decapod/data/decapod.db.pre-v1-backup` (`decapod state verify`: 36 tables,
+  11,696 source rows -> 1,268 exported rows + 10,428 reclaimed ephemeral broker read-amplification
+  rows / `3,926,917` bytes reclaimed, 0 row-count mismatches, 0 SHA-256 mismatches,
+  `backup_sha256_intact = true`, `verified_ok = true`). No active `decapod.db` is recreated
+  under normal sidecar operation.
+
 ## Execution Path
 
 `main` matches help/version or parses `tone`/`icon` options, validates input, then

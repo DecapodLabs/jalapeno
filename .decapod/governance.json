@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "78d8b4e81d48d17025cf2f7e633a578445823287",
+    "accepted_commit": "75f4bf5bb5c0c47d7bd524c9e04adc3e7e436024",
     "unresolved": {
       "claim:claim:stateful-float-stream": {
         "falsifier": "Chunked vs single-block rendering diverges beyond numerical tolerance, empty slices advance state, reset/seek or attack/release fails continuity/reproducibility, invalid config is accepted, near-Nyquist partials leak, or bounded-queue streaming requires temporary WAV export.",
@@ -19,6 +19,15 @@
           "tests/synthesis.rs"
         ],
         "statement": "The dependency-free Rust library and CLI generate bounded additive PCM WAV tones and harmonic SVG icons, with decoded-export and numerical tests; the rest of the original brief remains roadmap.",
+        "status": "open"
+      },
+      "claim:release-v0-0-2-governance": {
+        "falsifier": "decapod validate fails locally or in GitHub Actions CI, checkpoint history verification fails, entrypoints/specs drift on validate --refresh-specs, or scripts/check.py fails on v0.0.2.",
+        "proof_refs": [
+          ".github/workflows/decapod-validate.yml",
+          "scripts/check.py"
+        ],
+        "statement": "The fresh governed v0.0.2 release PR preserves the exact Cargo.toml, Cargo.lock, and CHANGELOG.md changes from PR #6, pins Decapod Validate CI to the AGENTS.md release header and .decapod/managed/.manifest.json path, reconciles reviewed_sources_digest, updates affected living specs truthfully, and passes both full local decapod validate and GitHub Actions CI.",
         "status": "open"
       },
       "history-recovery:1f3c15f290791d90b9e5ab70f4b96306f487918f": {
@@ -127,60 +136,37 @@
     }
   },
   "change": {
-    "id": "change_01M9SXME8YQGMGY8J3V5B18XK5",
-    "base_commit": "78d8b4e81d48d17025cf2f7e633a578445823287",
+    "id": "change_01MATAMR6MYW6P9BNMZWWCQ1PJ",
+    "base_commit": "75f4bf5bb5c0c47d7bd524c9e04adc3e7e436024",
     "target_base": "origin/main"
   },
   "claims": {
-    "release-v0-0-2-governance": {
-      "statement": "The fresh governed v0.0.2 release PR preserves the exact Cargo.toml, Cargo.lock, and CHANGELOG.md changes from PR #6, pins Decapod Validate CI to the AGENTS.md release header and .decapod/managed/.manifest.json path, reconciles reviewed_sources_digest, updates affected living specs truthfully, and passes both full local decapod validate and GitHub Actions CI.",
-      "falsifier": "decapod validate fails locally or in GitHub Actions CI, checkpoint history verification fails, entrypoints/specs drift on validate --refresh-specs, or scripts/check.py fails on v0.0.2.",
-      "status": "open",
+    "claim-jalapeno-memoria-sidecar-cutover": {
+      "statement": "DecapodLabs/jalapeno migrated from legacy 6.9 MiB SQLite decapod.db to [repo].backend = local with private [state].backend = sidecar (DecapodLabs/jalapeno.decapod, private_only = true) under Decapod v0.204.0 with 36/36 verified table parity, 0 row/SHA-256 mismatches, intact backup SHA-256, 38 initial refs pushed to the private remote, aligned v0.204.0 entrypoints/Dockerfile/gitignore/specs, and zero recreated decapod.db.",
+      "falsifier": "decapod state verify reports any row-count or SHA-256 mismatch or corrupt backup; DecapodLabs/jalapeno.decapod is not private; active .decapod/data/decapod.db is recreated during normal operation; or decapod validate fails publication_ready.",
+      "status": "supported",
       "proof_refs": [
-        ".github/workflows/decapod-validate.yml",
-        "scripts/check.py"
+        "decapod state migrate --format json",
+        "decapod state verify --format json",
+        "decapod validate --format json",
+        "gh repo view DecapodLabs/jalapeno.decapod --json isPrivate"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "decapod-release-surfaces-0-191-0",
-      "summary": "Refresh Decapod 0.191.0 entrypoints, Dockerfile pin, and managed manifest with fresh PR governance",
-      "input_digest": "sha256:733f51d52a48720d4ddd76fe9cd8dbdf9beddcbb9bad2f3cc1356ccb5cfcb493",
+      "id": "chk-jalapeno-sidecar-1",
+      "summary": "Cut over to [repo].backend = local Memoria sidecar (DecapodLabs/jalapeno.decapod), align Decapod v0.204.0 entrypoints/Dockerfile/gitignore, and update living specs (#8)",
+      "input_digest": "sha256:3acb227e91ac38dae1e3a8b466151d5e42e6cfc90160e7433ec9ece34b72fbdf",
       "proof_refs": [
-        ".decapod/managed/.manifest.json"
-      ]
-    },
-    {
-      "id": "release-v0-0-2-bump",
-      "summary": "Bump jalapeno package and lockfile to 0.0.2 and update CHANGELOG.md for v0.0.2",
-      "input_digest": "sha256:9fc05b758aac804c0d9758dbff0861e3f0e8111b7a132e4a47026363c0a79406",
-      "proof_refs": [
-        "CHANGELOG.md",
-        "Cargo.toml"
-      ]
-    },
-    {
-      "id": "ci-decapod-pin-and-digest",
-      "summary": "Pin Decapod Validate CI to AGENTS.md release header, normalize .decapod/managed/.manifest.json timestamp, and reconcile reviewed_sources_digest for v0.0.2",
-      "input_digest": "sha256:48ec4ab48e1b49ef2006d9614ec44d6ecfdaa23d4c0a321343f44aacc1b79ed5",
-      "proof_refs": [
-        ".decapod/config.toml",
-        ".github/workflows/decapod-validate.yml"
-      ]
-    },
-    {
-      "id": "living-specs-v0-0-2",
-      "summary": "Update INTENT, ARCHITECTURE, OPERATIONS, VALIDATION, and SECURITY living specs for v0.0.2 release, refresh attestations/manifest, and bind canonical spec reviews",
-      "input_digest": "sha256:bd0e9880ac45a922a38b5f9128e95bb2956a6b15d21794349211d33893895cb7",
-      "proof_refs": [
-        ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/VALIDATION.md"
+        "decapod state migrate --format json",
+        "decapod state verify --format json",
+        "decapod validate --format json"
       ]
     }
   ],
   "intents": {
-    "intent:change_01M9SXME8YQGMGY8J3V5B18XK5": {
+    "intent:change_01MATAMR6MYW6P9BNMZWWCQ1PJ": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -190,14 +176,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+      "id": "intent:change_01MATAMR6MYW6P9BNMZWWCQ1PJ",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Resolve Decapod governance validation for release PR #6 (v0.0.2)",
-      "refined_intent": "Resolve Decapod governance validation for release PR #6 (v0.0.2)",
+      "raw_intent": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#8)\n\nExecute v0.204.0 lift-and-shift ETL cutover from legacy SQLite decapod.db to [repo].backend = local Memoria sidecar (DecapodLabs/jalapeno.decapod), update .decapod/config.toml and living specs, validate publication readiness, and close #8.",
+      "refined_intent": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#8)\n\nExecute v0.204.0 lift-and-shift ETL cutover from legacy SQLite decapod.db to [repo].backend = local Memoria sidecar (DecapodLabs/jalapeno.decapod), update .decapod/config.toml and living specs, validate publication readiness, and close #8.",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -210,82 +196,98 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Reauthor the jalapeno v0.0.2 release bump (Cargo.toml, Cargo.lock, CHANGELOG.md) from PR #6 in a fresh Decapod-governed workstream, pin Decapod Validate CI to the AGENTS.md release header and current manifest path, reconcile reviewed_sources_digest, update affected living specs truthfully for v0.0.2, record canonical spec reviews and checkpoints, and pass local decapod validate and GitHub Actions CI.",
+      "intent": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#8)\n\nExecute v0.204.0 lift-and-shift ETL cutover from legacy SQLite decapod.db to [repo].backend = local Memoria sidecar (DecapodLabs/jalapeno.decapod), update .decapod/config.toml and living specs, validate publication readiness, and close #8.",
       "phases": [],
       "proof_hooks": [
-        "decapod validate",
-        "python3 scripts/check.py"
+        "decapod validate"
       ],
       "schema_version": "1.1.0",
       "spec_reviews": [
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated Cargo.toml package version to 0.0.2 and deployment topology to reflect published v0.0.1 and the governed replacement PR for v0.0.2.",
+          "reason": "Documented Decapod v0.204.0 four-plane Memoria sidecar governance topology (DecapodLabs/jalapeno Plane 1, private DecapodLabs/jalapeno.decapod Planes 2 & 3, host-local Plane 4 witnesses.db) and retired 6.9 MiB SQLite baseline with verified 36-table migration receipt.",
           "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
-          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
-          "spec_material_hash": "59f488ce673b94510d98b3854529344825af98887fe28010ae66a2a632209177"
+          "reviewed_diff_fingerprint": "472c0d44250ba1df7f391e72081c13f4d491141834a7eb4b84e0118304ac782a",
+          "spec_material_hash": "a48272f456fc67aaa5170b45dbbee3bfc536119255d3365d299dfa2ce06704a4"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "CLI and Rust public API interfaces are unchanged by the v0.0.2 version bump, changelog, and Decapod CI pinning; only attestation fingerprint refreshed.",
+          "reason": "No Rust library API, CLI flags, output formats, exit codes, or runtime dependencies changed; cutover only updates Decapod governance storage topology and v0.204.0 managed surfaces.",
           "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
-          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
+          "reviewed_diff_fingerprint": "472c0d44250ba1df7f391e72081c13f4d491141834a7eb4b84e0118304ac782a",
           "spec_material_hash": "078f16979e1bc2965df06e69ee2be0fd4c947baa38cc991440e75ed05f333f3f"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "Updated current development and release process prose for v0.0.2 bump, published v0.0.1 baseline, governed replacement PR history recovery, and decapod-validate.yml release pinning.",
+          "reason": "Added Decapod Memoria Sidecar State & Migration Operations section documenting verified v0.204.0 lift-and-shift ETL cutover (36 tables, 11,696 -> 1,268 rows, 10,428 broker read rows / 3,926,917 bytes reclaimed, 0 mismatches, intact backup SHA-256, 38 refs pushed to private sidecar), health checks, and non-destructive rollback.",
           "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
-          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
-          "spec_material_hash": "5525c84049ccf44c576a1bd4ce3425476abcdf123f1b91fde792487285aeaa3e"
+          "reviewed_diff_fingerprint": "472c0d44250ba1df7f391e72081c13f4d491141834a7eb4b84e0118304ac782a",
+          "spec_material_hash": "99805dfb00abdeed20875aadb44ab40e92c0747ab2bc2ef6683c2f04d7649f68"
         },
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Updated release custody wording from pre-0.0.1 to reflect published 0.0.1 and pending 0.0.2 release PR.",
+          "reason": "Updated Data Classification to document private_only = true isolation for DecapodLabs/jalapeno.decapod Planes 2 & 3 sidecar state and host-local gitignored isolation for Plane 4 witnesses.db and decapod.db.pre-v1-backup.",
           "reviewed_code_fingerprint": "2e5e1198761149a53fd6389ff8c7bbe5c15e123476537a5bdc73101608cfb932",
-          "reviewed_diff_fingerprint": "e81a170a642c3abf8c37623dba872ef5a0d2129823f0aa37296cade06129a55f",
-          "spec_material_hash": "290eaa1305e4b59d17bc29a2e35d407397ea4255f51646b7458e1265c8305e00"
+          "reviewed_diff_fingerprint": "472c0d44250ba1df7f391e72081c13f4d491141834a7eb4b84e0118304ac782a",
+          "spec_material_hash": "faf76f93c36ca67d80f56e23663c637264ae329560c1a367300a37acbdbe76c6"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Resolve Decapod governance validation for jalapeno v0.0.2 release (superseding PR #6)",
+      "title": "ops(decapod): lift-and-shift ETL cutover to [repo].backend = \"local\" Memoria sidecar (#8)",
       "todo_ids": [
-        "code_01m9swj06tab4jam"
+        "bend_01matak0n54v608d"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1797240135Z"
+      "updated_at": "1798327830Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b8e56c91c46f8be0637192c3f6b4254db9ce4a18dd74bc66f2dc9afe42a5231c",
-      "checks": [],
-      "current_phase": "implementation",
+      "artifact_hash": "sha256:6558dc966b635fd97a06e558fcc8caa47115763084a158540b5a5c36c2fd713d",
+      "checks": [
+        {
+          "name": "decapod_state_migrate_v0_204_0",
+          "status": "passed"
+        },
+        {
+          "name": "decapod_state_verify_36_tables_zero_mismatches",
+          "status": "passed"
+        },
+        {
+          "name": "private_sidecar_repo_provisioned_and_pushed",
+          "status": "passed"
+        },
+        {
+          "name": "proof_toolchain_1_99_0_staged",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "verify",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+            "intent_id": "intent:change_01MATAMR6MYW6P9BNMZWWCQ1PJ",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+            "intent_id": "intent:change_01MATAMR6MYW6P9BNMZWWCQ1PJ",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9SXMEFX90CAK8D7B3JD7S99",
+            "detail": "trajectory:branch_01MATAMRHBBWKKJ8Q5ETE70X3H",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+            "intent_id": "intent:change_01MATAMR6MYW6P9BNMZWWCQ1PJ",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -294,47 +296,43 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9SXMEFX90CAK8D7B3JD7S99": {
+          "branch_01MATAMRHBBWKKJ8Q5ETE70X3H": {
             "evidence_only": true,
-            "id": "branch_01M9SXMEFX90CAK8D7B3JD7S99",
-            "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+            "id": "branch_01MATAMRHBBWKKJ8Q5ETE70X3H",
+            "intent_id": "intent:change_01MATAMR6MYW6P9BNMZWWCQ1PJ",
             "steps": [
               {
-                "action": "implementation",
+                "action": "verify",
+                "command": "decapod state migrate --format json",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "Cargo.toml",
-                  "Cargo.lock",
-                  "CHANGELOG.md",
-                  ".github/workflows/decapod-validate.yml",
-                  ".github/workflows/release-plz.yml",
                   ".decapod/config.toml",
-                  ".decapod/managed/specs/INTENT.md",
+                  ".github/workflows/decapod-validate.yml",
+                  ".gitignore",
+                  "scripts/prepare-proof.py",
                   ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/SECURITY.md",
                   ".decapod/managed/specs/INTERFACES.md",
-                  ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
-                  ".decapod/managed/specs/SEMANTICS.md",
-                  ".decapod/managed/specs/SECURITY.md",
-                  ".decapod/managed/specs/README.md",
-                  "Cargo.toml",
-                  "Cargo.lock",
-                  "CHANGELOG.md",
-                  ".github/workflows/decapod-validate.yml",
                   ".decapod/config.toml",
-                  ".decapod/managed/specs/INTENT.md",
+                  ".gitignore",
                   ".decapod/managed/specs/ARCHITECTURE.md",
                   ".decapod/managed/specs/OPERATIONS.md",
-                  ".decapod/managed/specs/VALIDATION.md",
                   ".decapod/managed/specs/SECURITY.md",
-                  ".decapod/managed/.manifest.json",
-                  ".decapod/managed/Dockerfile.decapod",
                   "AGENTS.md",
                   "CLAUDE.md",
                   "CODEX.md",
-                  "GEMINI.md"
+                  "GEMINI.md",
+                  "migrate_receipt: 36 tables, 11696 source rows -> 1268 exported rows + 10428 reclaimed broker read rows (3926917 bytes reclaimed), backup_db_sha256=fac386744f84b46a2912882889574e65d5395e31f6509477548934439a94f30c, active_tasks=4, completed_tasks=1, witnesses=0",
+                  "verify_receipt: verified_ok=true, backup_sha256_intact=true, tables_checked=36, row_count_mismatches=[], sha256_mismatches=[], all 4 live_query_checks=true",
+                  "sidecar_remote: https://github.com/DecapodLabs/jalapeno.decapod isPrivate=true, 38 refs/decapod/* refs pushed, disk_bytes=179745"
                 ],
-                "proof_refs": [],
+                "proof_refs": [
+                  "decapod_state_migrate_v0_204_0",
+                  "decapod_state_verify_36_tables_zero_mismatches",
+                  "private_sidecar_repo_provisioned_and_pushed",
+                  "proof_toolchain_1_99_0_staged"
+                ],
                 "scope": [
                   "root"
                 ],
@@ -345,54 +343,53 @@
           }
         }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "RUSTUP_TOOLCHAIN=1.99.0 python3 scripts/prepare-proof.py",
+        "decapod rpc --op specs.refresh",
+        "decapod state migrate --format json",
+        "decapod state verify --format json"
+      ],
       "destination": "pull request",
-      "evidence": [],
+      "evidence": [
+        "migrate_receipt: 36 tables, 11696 source rows -> 1268 exported rows + 10428 reclaimed broker read rows (3926917 bytes reclaimed), backup_db_sha256=fac386744f84b46a2912882889574e65d5395e31f6509477548934439a94f30c, active_tasks=4, completed_tasks=1, witnesses=0",
+        "sidecar_remote: https://github.com/DecapodLabs/jalapeno.decapod isPrivate=true, 38 refs/decapod/* refs pushed, disk_bytes=179745",
+        "verify_receipt: verified_ok=true, backup_sha256_intact=true, tables_checked=36, row_count_mismatches=[], sha256_mismatches=[], all 4 live_query_checks=true"
+      ],
       "inspected_files": [
         ".decapod/config.toml",
         ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
         ".decapod/managed/specs/INTERFACES.md",
         ".decapod/managed/specs/OPERATIONS.md",
-        ".decapod/managed/specs/README.md",
         ".decapod/managed/specs/SECURITY.md",
-        ".decapod/managed/specs/SEMANTICS.md",
-        ".decapod/managed/specs/VALIDATION.md",
         ".github/workflows/decapod-validate.yml",
-        ".github/workflows/release-plz.yml",
-        "CHANGELOG.md",
-        "Cargo.lock",
-        "Cargo.toml"
+        ".gitignore",
+        "scripts/prepare-proof.py"
       ],
-      "intent_id": "intent:change_01M9SXME8YQGMGY8J3V5B18XK5",
+      "intent_id": "intent:change_01MATAMR6MYW6P9BNMZWWCQ1PJ",
       "modified_files": [
         ".decapod/config.toml",
-        ".decapod/managed/.manifest.json",
-        ".decapod/managed/Dockerfile.decapod",
         ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
         ".decapod/managed/specs/OPERATIONS.md",
         ".decapod/managed/specs/SECURITY.md",
-        ".decapod/managed/specs/VALIDATION.md",
-        ".github/workflows/decapod-validate.yml",
+        ".gitignore",
         "AGENTS.md",
-        "CHANGELOG.md",
         "CLAUDE.md",
         "CODEX.md",
-        "Cargo.lock",
-        "Cargo.toml",
         "GEMINI.md"
       ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/",
+        ".gitignore",
         "root"
       ],
-      "run_id": "branch_01M9SXMEFX90CAK8D7B3JD7S99",
+      "run_id": "branch_01MATAMRHBBWKKJ8Q5ETE70X3H",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m9swj06tab4jam",
+      "task_id": "bend_01matak0n54v608d",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

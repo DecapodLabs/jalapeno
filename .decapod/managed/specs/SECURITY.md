@@ -93,5 +93,10 @@ publishing an unreviewed implementation branch.
 ## Data Classification
 
 Public: original source, specs, MIT license and validated original examples.
-Private: Waystead content and unverified local drafts. Secret/machine-local:
-credentials, authentication state, sessions, logs and execution state.
+Private: Waystead content, unverified local drafts, and Planes 2 & 3 Decapod
+Memoria sidecar state in private `DecapodLabs/jalapeno.decapod`
+(`private_only = true` in `.decapod/config.toml`; never merged into public
+`DecapodLabs/jalapeno`). Secret/machine-local: credentials, authentication state,
+sessions, logs, execution state, Plane 4 `.decapod/data/witnesses.db`, and retired
+`.decapod/data/decapod.db.pre-v1-backup` (gitignored; must never enter either
+`DecapodLabs/jalapeno` or `DecapodLabs/jalapeno.decapod`).
