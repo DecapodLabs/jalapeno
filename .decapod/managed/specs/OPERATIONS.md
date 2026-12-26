@@ -132,6 +132,42 @@ throughput, memory, startup and real-time claims require scoped measurements.
 Current observability is stdout/stderr and the exit code. No telemetry, daemon or
 monitoring backend is present or required for core synthesis.
 
+## Decapod Memoria Sidecar State & Migration Operations (`#8`)
+
+- **Topology (`[repo].backend = "local"`, `[state].backend = "sidecar"`):**
+  - Declarative contract & signed living specs (Plane 1) stay in `DecapodLabs/jalapeno`
+    (`.decapod/config.toml`, `.decapod/governance.json`, `.decapod/managed/specs/*`).
+  - Operational orchestration, task frontier, remote-CAS leases, knowledge, and archived
+    migration tables (Planes 2 & 3) live in the **private** sibling bare Git repository
+    `DecapodLabs/jalapeno.decapod` (`https://github.com/DecapodLabs/jalapeno.decapod.git`,
+    local sibling `<parent>/jalapeno.decapod`, `private_only = true`).
+  - Host-local custody witnesses and retired SQLite backup (Plane 4) remain strictly local
+    in gitignored `.decapod/data/witnesses.db` and `.decapod/data/decapod.db.pre-v1-backup`
+    and must never be committed to either Git repository.
+- **Verified Lift-and-Shift ETL Cutover Receipt (`decapod v0.204.0`, `#8`):**
+  - Executed `decapod state migrate --format json` and independently verified in a fresh
+    process via `decapod state verify --format json` (`schema_version = "decapod.state-migration-receipt.v1"`).
+  - **Retired SQLite baseline:** `.decapod/data/decapod.db` (`7,188,480` bytes / `6.9 MiB`,
+    SHA-256 `fac386744f84b46a2912882889574e65d5395e31f6509477548934439a94f30c`), preserved in
+    gitignored `.decapod/data/decapod.db.pre-v1-backup` (`backup_sha256_intact = true`).
+  - **Table & row parity:** `tables_checked = 36`, `total_source_rows = 11696`,
+    `total_exported_rows = 1268`, `reclaimed_broker_read_rows = 10428`
+    (`reclaimed_broker_read_bytes_est = 3926917` bytes reclaimed), `active_tasks_migrated = 4`,
+    `completed_tasks_archived = 1`, `witness_store_count = 0`, `row_count_mismatches = []`,
+    `sha256_mismatches = []`, `verified_ok = true`, and all 4 `live_query_checks`
+    (`active_frontier_task_count`, `knowledge_plane_count`, `plane4_witness_isolation`,
+    `policy_approvals_count`) passing.
+  - **Private sidecar sync:** Provisioned private `DecapodLabs/jalapeno.decapod` (`isPrivate = true`)
+    and pushed all 38 initial `refs/decapod/*` refs (`179,745` bytes raw Git objects / `1.3 MiB` on disk).
+- **Health Checks & Non-Destructive Rollback:**
+  - Verify live sidecar state with `decapod state status --format json`
+    (`physical_state_backend = "sidecar"`, `legacy_sqlite_bytes = null`) and
+    `decapod state verify --format json`.
+  - If an operational incident requires reverting to legacy SQLite mode, run
+    `decapod state rollback --format json`, which verifies `.decapod/data/decapod.db.pre-v1-backup`
+    against the exact pre-migration SHA-256 before restoring SQLite mode while preserving
+    `<parent>/jalapeno.decapod` intact.
+
 ## Incident Response
 
 For incorrect CLI/export behavior, preserve the failing command and diagnostic,
